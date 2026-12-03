@@ -189,12 +189,13 @@ Farben, Formen und Schrift wie [der-fachkraefte-kompass.com](https://www.der-fac
 Akzent `#7FA2F0`, Plus Jakarta Sans). **Kein Firmenlogo**, die Benefits stehen im Vordergrund.
 
 ```bash
-node creatives/ads.mjs              # alle 12 Motive
+node creatives/ads.mjs              # alle 18 Motive
 node creatives/ads.mjs freitag      # nur Dateien, deren Name „freitag“ enthält
 ```
 
 Je Stelle (`dreher-…` → Anzeige auf `?stelle=dreher`, `rundschleifer-…` → `?stelle=rundschleifer`),
-jeweils `-4x5.png` (Feed, 1080×1350) und `-9x16.png` (Story/Reels, 1080×1920):
+jeweils `-4x5.png` (Feed, 1080×1350), `-9x16.png` (Story/Reels, 1080×1920) und `-quer.png`
+(Querformat 1,91:1, 1800×942 – Feed-Querformat, rechte Spalte, Marketplace, Audience Network):
 
 | Datei | Motiv |
 |-------|-------|

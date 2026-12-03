@@ -5,7 +5,7 @@
    Navy #0B1220, Flächen #121B2C / #1A2438, Linien #26324A,
    Akzent #7FA2F0 / #9DB8F5, Text #E8ECF2 / #A3AEBF, Plus Jakarta Sans.
 
-     node creatives/ads.mjs              # alle 12 Motive
+     node creatives/ads.mjs              # alle 18 Motive
      node creatives/ads.mjs freitag      # nur Dateien mit „freitag“ im Namen
 
    Motive (je Stelle)
@@ -16,6 +16,8 @@
      4x5   1080 x 1350  (Feed)
      9x16  1080 x 1920  (Stories/Reels – Inhalte nur zwischen y 270 und
                          y 1540; oben 270 px und unten 380 px bleiben frei)
+     quer  1,91 : 1 – gestaltet auf 1200 x 628, ausgegeben als 1800 x 942
+           (Feed Querformat, rechte Spalte, Marketplace, Audience Network)
    ===================================================================== */
 
 import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
@@ -38,15 +40,15 @@ const foto = n => `fotos/${n}.jpg`;
 const STELLEN = {
   dreher: {
     titel:'Dreher', zeile:'Dreher (m/w/d)',
-    paketFoto:foto('dreher-hero'),        paketPos:'55% 50%',  paketPos9:'60% 0%',  chipPos:'left:24px;top:24px',
-    freitagFoto:foto('feierabend-tor'),   freitagPos:'50% 62%', freitagPos9:'50% 55%',
-    vergleichFoto:foto('team'),           vergleichPos:'50% 40%', vergleichPos9:'50% 20%'
+    paketFoto:foto('dreher-hero'),        paketPos:'55% 50%',  paketPos9:'60% 0%',  paketPosQ:'85% 50%', chipPos:'left:24px;top:24px', chipPosQ:'left:18px;top:18px',
+    freitagFoto:foto('feierabend-tor'),   freitagPos:'50% 62%', freitagPos9:'50% 55%', freitagPosQ:'50% 50%',
+    vergleichFoto:foto('team'),           vergleichPos:'50% 12%', vergleichPos9:'50% 20%', vergleichPosQ:'52% 50%'
   },
   rundschleifer: {
     titel:'Rundschleifer', zeile:'Rundschleifer (m/w/d)',
-    paketFoto:foto('rundschleifer-hero'), paketPos:'50% 30%',  paketPos9:'55% 0%',  chipPos:'right:24px;top:24px',
-    freitagFoto:foto('feierabend-uhr'),   freitagPos:'50% 24%', freitagPos9:'50% 10%',
-    vergleichFoto:foto('team'),           vergleichPos:'50% 40%', vergleichPos9:'50% 20%'
+    paketFoto:foto('rundschleifer-hero'), paketPos:'50% 30%',  paketPos9:'55% 0%',  paketPosQ:'50% 50%', chipPos:'right:24px;top:24px', chipPosQ:'left:18px;bottom:18px',
+    freitagFoto:foto('feierabend-uhr'),   freitagPos:'50% 24%', freitagPos9:'50% 10%', freitagPosQ:'50% 30%',
+    vergleichFoto:foto('team'),           vergleichPos:'50% 12%', vergleichPos9:'50% 20%', vergleichPosQ:'52% 50%'
   }
 };
 
@@ -265,6 +267,144 @@ function vergleich(s, fmt){
   </div>`};
 }
 
+/* ---------- Querformat 1,91 : 1 (alle Motive) ----------
+   Links das Foto über die volle Höhe, rechts die Inhalte. */
+const QW = 1200, QH = 628;
+const QUER_CSS = pw => `
+.q{position:absolute;inset:0;z-index:2;display:flex;align-items:stretch;padding:28px 0 28px 28px}
+.q .photo{flex:0 0 ${pw}px;min-height:0;border-radius:22px}
+.q .photo .img,.q .photo .img::after{border-radius:22px}
+.q .photo::before{transform:translate(10px,10px);border-radius:24px}
+.q .col{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:1 1 auto;min-width:0;justify-content:center;padding:4px 40px 4px 46px}
+.q .chip{gap:12px;padding:10px 16px 10px 14px;border-radius:13px}
+.q .chip i{width:11px;height:11px;box-shadow:0 0 0 5px rgba(91,214,154,.2)}
+.q .chip small{font-size:12px}
+.q .chip b{font-size:20px;margin-top:2px}
+.q .card{border-radius:16px}
+.q .card::before{width:5px}
+.q .val small{font-weight:800;letter-spacing:-.01em;color:${K.akz}}
+.q .cta-wrap{gap:10px;margin-top:20px}
+.q .btn{height:62px;border-radius:14px;font-size:26px;gap:12px;box-shadow:0 14px 34px rgba(127,162,240,.26)}
+.q .btn svg{width:26px;height:26px}
+.q .checks{font-size:17px;gap:24px}
+.q .checks span{gap:8px}
+.q .checks svg{width:20px;height:20px;padding:3px}
+`;
+function quer(s, motiv){
+  if (motiv === 'paket') {
+    const card = (ico, val, unit, label) => `<div class="card big"><div class="ico">${ICON[ico]}</div>
+      <div class="val fit">${val}${unit ? `<small>${unit}</small>` : ''}</div><div class="lab">${label}</div></div>`;
+    return { W:QW, H:QH, scale:1.5, html:`<style>${BASE(QW, QH)}${QUER_CSS(470)}
+      .photo .img{background-image:url('${s.paketFoto}');background-position:${s.paketPosQ}}
+      .photo .chip{${s.chipPosQ}}
+      h1{font-size:48px}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+      .card.big{padding:16px 14px 15px 24px}
+      .card.big .ico{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:10px}
+      .val{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff;padding-right:44px}
+      .val small{font-size:.5em;margin-left:7px}
+      .lab{margin-top:8px;font-size:20px;font-weight:600;line-height:1.2;color:${K.text2}}
+      .extras{display:flex;gap:10px;margin-top:14px}
+      .extras span{display:inline-flex;align-items:center;gap:8px;background:${K.fl};border:2px solid ${K.line};border-radius:999px;padding:7px 15px 7px 9px;font-size:18px;font-weight:700;color:${K.text};white-space:nowrap}
+      .extras svg{width:24px;height:24px;padding:4px;border-radius:50%;background:${K.akzHell};color:${K.akz};stroke-width:3.4}
+    </style>
+    <div class="c">${rings(1120, 600, 150, 5, 110)}
+      <div class="q">
+        <div class="photo"><div class="img"></div>${stelleChip(s)}</div>
+        <div class="col">
+          <h1>Was du bei uns<br><em>wirklich bekommst:</em></h1>
+          <div class="grid">
+            ${card('clock', '12:50', 'Uhr', 'Freitags Feierabend')}
+            ${card('sun',   '30',    'Tage', 'Urlaub im Jahr')}
+            ${card('pct',   '+50',   '%',    'Zuschlag Urlaubsgeld')}
+            ${card('ban',   'Kein Akkord', '', 'Fester Stundenlohn')}
+          </div>
+          <div class="extras"><span>${ICON.check}Weihnachtsgeld</span><span>${ICON.check}Eigener Arbeitsplatz</span></div>
+          ${cta()}
+        </div>
+      </div>
+    </div>`};
+  }
+  if (motiv === 'freitag') {
+    const mini = (val, unit, lab) => `<div class="card mini"><div class="val fit">${val}${unit ? `<small>${unit}</small>` : ''}</div><div class="lab">${lab}</div></div>`;
+    return { W:QW, H:QH, scale:1.5, html:`<style>${BASE(QW, QH)}${QUER_CSS(500)}
+      .photo .img{background-image:url('${s.freitagFoto}');background-position:${s.freitagPosQ}}
+      .notif{position:absolute;z-index:3;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 18px 14px 14px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+      .ico.n{width:52px;height:52px;border-radius:13px;background:${K.tief};color:#fff;flex:none}
+      .nt{flex:1}
+      .nh{display:flex;align-items:baseline;justify-content:space-between}
+      .nh b{font-size:22px;font-weight:800;color:#0F1B2D;letter-spacing:-.015em}
+      .nh span{font-size:15px;font-weight:600;color:#8A94A6}
+      .nt p{margin-top:2px;font-size:18px;font-weight:600;color:#4A5568}
+      h1{font-size:62px;line-height:1.02}
+      h1 .fit{display:block}
+      .sub{font-size:21px;margin-top:14px}
+      .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+      .card.mini{padding:14px 12px 13px 20px}
+      .card.mini .val{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+      .card.mini .val small{font-size:.52em;margin-left:5px}
+      .card.mini .lab{margin-top:6px;font-size:18px;font-weight:600;line-height:1.22;color:${K.text2}}
+    </style>
+    <div class="c">${rings(1120, 600, 150, 5, 110)}
+      <div class="q">
+        <div class="photo"><div class="img"></div>
+          <div class="notif"><div class="ico n">${ICON.clock}</div>
+            <div class="nt"><div class="nh"><b>Freitag · 12:50 Uhr</b><span>jetzt</span></div><p>Feierabend. Ab ins Wochenende!</p></div></div>
+        </div>
+        <div class="col">
+          <h1><span class="fit">Freitag, 12:50 Uhr:</span><em class="fit">Wochenende.</em></h1>
+          <div class="sub">Als <b>${s.zeile}</b> im kleinen Team in Egelsbach. Und das ist noch nicht alles:</div>
+          <div class="row">
+            ${mini('30', 'Tage', 'Urlaub')}
+            ${mini('+50', '%', 'Urlaubsgeld-<br>Zuschlag')}
+            ${mini('Kein', 'Akkord', 'Fester<br>Stundenlohn')}
+          </div>
+          ${cta()}
+        </div>
+      </div>
+    </div>`};
+  }
+  const rows = [
+    ['Akkord &amp; Stückzahl-Druck', 'Fester Stundenlohn'],
+    ['Freitags bis 16 Uhr',          'Freitags 12:50 Feierabend'],
+    ['Urlaub auf Minimum',           '30 Tage + 50 % Urlaubsgeld'],
+    ['Ständig andere Maschine',      'Dein eigener Arbeitsplatz'],
+    ['Du bist nur eine Nummer',      'Kleines Team, Chef täglich da']
+  ];
+  return { W:QW, H:QH, scale:1.5, html:`<style>${BASE(QW, QH)}${QUER_CSS(400)}
+    .photo .img{background-image:url('${s.vergleichFoto}');background-position:${s.vergleichPosQ}}
+    .pill{font-size:14px;padding:7px 15px 7px 13px;gap:10px}
+    .pill i{width:8px;height:8px}
+    h1{font-size:42px;line-height:1.04;margin-top:14px}
+    .tab{margin-top:16px;background:${K.fl};border:2px solid ${K.line};border-radius:16px;overflow:hidden;position:relative}
+    .tab::after{content:"";position:absolute;top:0;bottom:0;right:0;width:56%;background:${K.akzHell};z-index:0}
+    .tr{position:relative;z-index:1;display:grid;grid-template-columns:44% 56%;border-top:2px solid ${K.line}}
+    .tr.h{border-top:0}
+    .tr > div{display:flex;align-items:center;gap:10px;padding:9px 14px}
+    .tr.h > div{padding:9px 14px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .tr.h .l{color:${K.text2}}
+    .tr.h .r{color:${K.akzText}}
+    .l{font-size:18px;font-weight:600;color:#7E8AA0;line-height:1.2;white-space:nowrap}
+    .r{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.015em;line-height:1.18;white-space:nowrap}
+    .l svg{width:19px;height:19px;flex:none;color:${K.rot};opacity:.75;stroke-width:3}
+    .r svg{width:24px;height:24px;flex:none;padding:4px;border-radius:50%;background:${K.akz};color:${K.bg};stroke-width:3.6}
+  </style>
+  <div class="c">${rings(1120, 600, 150, 5, 110)}
+    <div class="q">
+      <div class="photo"><div class="img"></div></div>
+      <div class="col">
+        ${pill('Kennst du das?')}
+        <h1>Akkord, Druck und<br>freitags bis 16 Uhr?<br><em>Bei uns nicht.</em></h1>
+        <div class="tab">
+          <div class="tr h"><div class="l">Woanders oft</div><div class="r">Bei uns als ${s.titel}</div></div>
+          ${rows.map(([a, b]) => `<div class="tr"><div class="l">${ICON.x}${a}</div><div class="r">${ICON.check}${b}</div></div>`).join('')}
+        </div>
+        ${cta()}
+      </div>
+    </div>
+  </div>`};
+}
+
 /* ---------- Auftrag ---------- */
 const JOBS = [];
 for (const [key, s] of Object.entries(STELLEN)) {
@@ -273,6 +413,9 @@ for (const [key, s] of Object.entries(STELLEN)) {
     JOBS.push([`meta-ads/${key}-freitag-1250-${fmt}.png`, freitag(s, fmt)]);
     JOBS.push([`meta-ads/${key}-vergleich-${fmt}.png`,    vergleich(s, fmt)]);
   }
+  JOBS.push([`meta-ads/${key}-paket-quer.png`,        quer(s, 'paket')]);
+  JOBS.push([`meta-ads/${key}-freitag-1250-quer.png`, quer(s, 'freitag')]);
+  JOBS.push([`meta-ads/${key}-vergleich-quer.png`,    quer(s, 'vergleich')]);
 }
 
 /* Texte mit .fit schrumpfen, bis sie in ihre Box passen (keine Umbrüche, kein Überlauf) */
@@ -298,9 +441,10 @@ document.fonts.ready.then(() => {
 const only = process.argv[2];
 mkdirSync(join(HERE, 'meta-ads'), { recursive:true });
 const browser = await chromium.launch();
-const page = await browser.newPage({ deviceScaleFactor:1 });
-for (const [out, { W, H, html }] of JOBS) {
+const pages = { 1:await browser.newPage({ deviceScaleFactor:1 }), 1.5:await browser.newPage({ deviceScaleFactor:1.5 }) };
+for (const [out, { W, H, html, scale = 1 }] of JOBS) {
   if (only && !out.includes(only)) continue;
+  const page = pages[scale];
   writeFileSync(TMP, `<!doctype html><html lang="de"><head><meta charset="utf-8"></head><body>${html}${FIT}</body></html>`);
   await page.setViewportSize({ width:W, height:H });
   await page.goto('file://' + TMP, { waitUntil:'load' });
@@ -312,7 +456,9 @@ for (const [out, { W, H, html }] of JOBS) {
     document.querySelectorAll('.col *').forEach(el => {
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      if (r.left < -1 || r.right > W + 1 || r.bottom > H + 1) bad.push(el.className + ' außerhalb');
+      if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) bad.push(el.className + ' außerhalb');
+      const pa = el.parentElement.getBoundingClientRect();
+      if (el.closest('.tab') && r.right > pa.right + 1) bad.push(el.className + ' Zelle zu schmal');
       if (story && (r.top < 269 || r.bottom > 1541)) bad.push(el.className + ` Story-Zone ${Math.round(r.top)}–${Math.round(r.bottom)}`);
       if (el.classList.contains('fit')) { const cs = getComputedStyle(el), rg = document.createRange(); rg.selectNodeContents(el);
         if (rg.getBoundingClientRect().width > el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1) bad.push('fit überläuft'); }
@@ -322,7 +468,7 @@ for (const [out, { W, H, html }] of JOBS) {
     return [...new Set(bad)];
   }, [W, H, H === 1920]);
   await page.screenshot({ path:join(HERE, out), type:'png', clip:{ x:0, y:0, width:W, height:H } });
-  console.log(issues.length ? '⚠' : '✓', out, `${W}×${H}`, issues.join(' | '));
+  console.log(issues.length ? '⚠' : '✓', out, `${W * scale}×${H * scale}`, issues.join(' | '));
 }
 await browser.close();
 rmSync(TMP, { force:true });
