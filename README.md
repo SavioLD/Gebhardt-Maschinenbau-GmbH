@@ -166,6 +166,8 @@ Es gab noch keine Firmenfotos – alle Fotos auf der Seite und in den Creatives 
 **KI-generierte Platzhalter** (dokumentarischer Werkstatt-Look, keine echten Mitarbeiter).
 Motiv bewusst eine **kleine, lokale Werkstatt** (niedrige Decke, wenige Maschinen, keine
 Kollegen im Hintergrund) – Gebhardt ist ein kleiner Betrieb und soll nicht wie ein Konzern wirken.
+Weil die Bilder KI-generiert sind, sind **keine Gesichter zu sehen**: nur Hände an der Maschine,
+Personen von hinten oder Werkstatt-Details (Seite, Meta-Ads und Facebook).
 Sobald echte Fotos da sind, einfach unter demselben Dateinamen ersetzen (Seite) bzw. in
 `creatives/fotos/` tauschen und neu rendern (Creatives). Meta kann KI-Bilder kennzeichnen.
 
@@ -197,7 +199,7 @@ jeweils `-4x5.png` (Feed, 1080×1350) und `-9x16.png` (Story/Reels, 1080×1920):
 | Datei | Motiv |
 |-------|-------|
 | `creatives/meta-ads/{stelle}-paket-…` | „Was du bei uns wirklich bekommst:“ – große Benefit-Karten 12:50 Uhr / 30 Tage / +50 % / Kein Akkord, dazu Weihnachtsgeld, Arbeitskleidung, eigener Arbeitsplatz |
-| `creatives/meta-ads/{stelle}-freitag-1250-…` | „Freitag, 12:50 Uhr: Wochenende.“ mit Push-Nachricht „Feierabend“ auf dem Foto |
+| `creatives/meta-ads/{stelle}-freitag-1250-…` | „Freitag, 12:50 Uhr: Wochenende.“ mit Push-Nachricht „Feierabend“ auf dem Foto (Dreher: Kollege geht von hinten durchs offene Tor, Rundschleifer: Werkstatt-Uhr auf 12:50) |
 | `creatives/meta-ads/{stelle}-vergleich-…` | „Kennst du das?“ – Woanders oft vs. Bei uns (Akkord → fester Stundenlohn usw.) |
 
 Die 9:16-Varianten halten oben 270 px und unten 380 px frei (Meta-Story-/Reels-UI); das

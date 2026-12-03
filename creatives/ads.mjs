@@ -38,15 +38,15 @@ const foto = n => `fotos/${n}.jpg`;
 const STELLEN = {
   dreher: {
     titel:'Dreher', zeile:'Dreher (m/w/d)',
-    paketFoto:foto('dreher-hero'),          paketPos:'80% 8%',   paketPos9:'78% 0%',  chipPos:'left:24px;top:24px',
-    freitagFoto:foto('dreher-portrait'),    freitagPos:'50% 16%', freitagPos9:'50% 0%',
-    vergleichFoto:foto('team'),             vergleichPos:'62% 36%'
+    paketFoto:foto('dreher-hero'),        paketPos:'55% 50%',  paketPos9:'60% 0%',  chipPos:'left:24px;top:24px',
+    freitagFoto:foto('feierabend-tor'),   freitagPos:'50% 62%', freitagPos9:'50% 55%',
+    vergleichFoto:foto('team'),           vergleichPos:'50% 40%', vergleichPos9:'50% 20%'
   },
   rundschleifer: {
     titel:'Rundschleifer', zeile:'Rundschleifer (m/w/d)',
-    paketFoto:foto('rundschleifer-hero'),     paketPos:'50% 6%',  paketPos9:'26% 0%', chipPos:'right:24px;top:24px',
-    freitagFoto:foto('rundschleifer-portrait'), freitagPos:'60% 0%', freitagPos9:'62% 0%',
-    vergleichFoto:foto('team'),               vergleichPos:'62% 36%'
+    paketFoto:foto('rundschleifer-hero'), paketPos:'50% 30%',  paketPos9:'55% 0%',  chipPos:'right:24px;top:24px',
+    freitagFoto:foto('feierabend-uhr'),   freitagPos:'50% 24%', freitagPos9:'50% 10%',
+    vergleichFoto:foto('team'),           vergleichPos:'50% 40%', vergleichPos9:'50% 20%'
   }
 };
 
@@ -232,7 +232,7 @@ function vergleich(s, fmt){
   return { W, H, html:`<style>${BASE(W,H)}${story ? STORY_CSS : ''}
     .col{top:${top}px;bottom:${bottom}px}
     .photo{flex:${story ? '1 1 auto' : '0 0 230px'};min-height:0}
-    .photo .img{background-image:url('${s.vergleichFoto}');background-position:${s.vergleichPos};background-size:150% auto}
+    .photo .img{background-image:url('${s.vergleichFoto}');background-position:${s.vergleichPos}}
     .pill{margin-top:${story ? 0 : 40}px}
     h1{font-size:${story ? 84 : 76}px;margin-top:22px;line-height:1.04}
     .tab{margin-top:${story ? 34 : 28}px;background:${K.fl};border:2px solid ${K.line};border-radius:24px;overflow:hidden;position:relative}
@@ -251,7 +251,7 @@ function vergleich(s, fmt){
   </style>
   <div class="c">
     ${rings(1000, story ? 1250 : 1050)}
-    ${story ? storyPhoto(s.vergleichFoto, '50% 0%', 500, 150) : ''}
+    ${story ? storyPhoto(s.vergleichFoto, s.vergleichPos9, 500, 150) : ''}
     <div class="col">
       ${story ? `<div class="spacer"></div>` : `<div class="photo"><div class="img"></div></div>`}
       ${pill('Kennst du das?')}
