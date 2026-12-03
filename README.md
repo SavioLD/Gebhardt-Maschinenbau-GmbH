@@ -8,7 +8,8 @@ Ausgeschriebene Stellen: **Dreher / Zerspanungsmechaniker** und **Rundschleifer*
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt nötig)
 - `impressum.html`, `datenschutz.html`, `legal.css` – Rechtstexte (es gibt noch keine Firmenwebsite)
-- `bilder/` – Logo und später das Bildmaterial (siehe `bilder/HIER-BILDER-ABLEGEN.txt`)
+- `bilder/` – Logo und Website-Fotos (siehe `bilder/BILDER-INFO.txt`)
+- `creatives/` – Meta-Ads, Facebook-Profil-/Titelbild, Quellfotos und das Render-Skript (siehe unten)
 - `fonts/` – selbst gehostete Schriften (Exo 2, Archivo; SIL Open Font License)
 - `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
 
@@ -49,14 +50,14 @@ aber kein Muss“** aus den optionalen – die Anzeige verlangt also exakt das, 
 ## Stellen-Deeplinks für die Anzeige
 
 Die Seite textet dann den Hero auf die Stelle, wählt sie vor und **überspringt den
-Auswahl-Schritt** (aus 6 Schritten werden 5):
+Auswahl-Schritt** (aus 7 Schritten werden 6):
 
 - `…/?stelle=dreher` (auch `zerspanungsmechaniker`, `zerspaner`)
 - `…/?stelle=rundschleifer` (auch `schleifer`)
 
 ## Vorfilterung (Screening)
 
-Je Stelle **4 Fragen, eine pro Schritt**, davor die Stellenauswahl (entfällt beim Deeplink),
+Je Stelle **5 Fragen, eine pro Schritt**, davor die Stellenauswahl (entfällt beim Deeplink),
 danach die Kontaktdaten. Kein Lebenslauf-Upload, keine Dateianhänge. Nur berufsbezogene
 Fragen (AGG).
 
@@ -64,23 +65,26 @@ Fragen (AGG).
 
 | # | Frage | Kategorie | Erfüllt bei |
 |---|-------|-----------|-------------|
-| 1 | Erfahrung im Drehen (konventionell, Einzelteile & Kleinserien) | **Pflicht** | mehrjährig oder erste Erfahrungen – *nicht*: nur CNC, keine |
+| 1 | Berufserfahrung im Drehen (konventionell, nach der Ausbildung) | **Pflicht** | mehrere Jahre oder 1–2 Jahre – *nicht*: nur Ausbildung, nur CNC / keine |
 | 2 | Umgang mit Lünetten (Teile 0,5–2 m) | **Pflicht** | regelmäßig oder einige Male |
 | 3 | Messen mit Mikrometer | **Pflicht** | sicher oder schon öfter |
-| 4 | Zyklenprogrammierung | optional | gute Kenntnisse oder Grundkenntnisse |
+| 4 | Selbstständiges Arbeiten an der Maschine | **Pflicht** | komplett selbstständig oder fragt nur bei ganz Neuem nach |
+| 5 | Zyklenprogrammierung | optional | gute Kenntnisse oder Grundkenntnisse |
 
 **Rundschleifer**
 
 | # | Frage | Kategorie | Erfüllt bei |
 |---|-------|-----------|-------------|
-| 1 | Erfahrung im Rundschleifen zwischen Spitzen (Stahl, VA, verchromt) | **Pflicht** | mehrjährig oder erste Erfahrungen |
+| 1 | Berufserfahrung im Rundschleifen zwischen Spitzen (Stahl, VA, verchromt) | **Pflicht** | mehrere Jahre oder 1–2 Jahre – *nicht*: nur Ausbildung, kein Rundschleifen |
 | 2 | Messen mit Mikrometer **und** Rachenlehre | **Pflicht** | beides sicher |
-| 3 | Richten von Wellen | optional | sicher oder ein paar Mal |
-| 4 | Nachzentrieren von Teilen | optional | sicher oder ein paar Mal |
+| 3 | Selbstständiges Arbeiten an der Maschine | **Pflicht** | komplett selbstständig oder fragt nur bei ganz Neuem nach |
+| 4 | Richten von Wellen | optional | sicher oder ein paar Mal |
+| 5 | Nachzentrieren von Teilen | optional | sicher oder ein paar Mal |
 
-Ergänzt (vom Kunden nicht explizit genannt, stellentypisch): Rundschleifer Frage 1
-(Berufserfahrung im Rundschleifen). Beim Dreher ist „nur CNC“ ein K.-o., weil die Stelle
-ausdrücklich konventionelles Drehen ist – soll das durchgehen, an der Option `ok:1` setzen.
+Kundenvorgaben aus dem Briefing zum Arbeitsalltag: **Berufserfahrung ist Pflicht** (reine
+Ausbildung reicht nicht) und **selbstständiges Arbeiten ist Pflicht** – die Frage dazu ist für
+beide Stellen identisch (`FRAGE_SELBSTSTAENDIG`). Beim Dreher ist „nur CNC“ ein K.-o., weil die
+Stelle ausdrücklich konventionelles Drehen ist – soll das durchgehen, an der Option `ok:1` setzen.
 
 **Logik**
 
@@ -127,9 +131,10 @@ qualifizierter Bewerbung. Payload – **jedes Feld genau einmal**, Vor- und Nach
   "telefon": "0151 23456789",
   "email": "max@beispiel.de",
   "stelle": "Dreher / Zerspanungsmechaniker (m/w/d)",
-  "erfahrung_drehen": "Mehrjährige Erfahrung im konventionellen Drehen von Einzelteilen und Kleinserien",
+  "erfahrung_drehen": "Mehrjährige Berufserfahrung im konventionellen Drehen",
   "luenetten": "Arbeitet regelmäßig mit Lünetten, auch bei langen Teilen",
   "messen_mikrometer": "Misst sicher mit dem Mikrometer (Alltag)",
+  "selbststaendig_arbeiten": "Arbeitet komplett selbstständig",
   "zyklenprogrammierung": "nicht erfüllt – Keine Kenntnisse in Zyklenprogrammierung",
   "nicht_erfuellt": "Zyklenprogrammierung",
   "datum": "25.11.2026",
@@ -139,8 +144,8 @@ qualifizierter Bewerbung. Payload – **jedes Feld genau einmal**, Vor- und Nach
 }
 ```
 
-Rundschleifer statt der vier Dreher-Felder: `erfahrung_rundschleifen`,
-`messen_mikrometer_rachenlehre`, `wellen_richten`, `nachzentrieren`.
+Rundschleifer statt der Dreher-Fragefelder: `erfahrung_rundschleifen`,
+`messen_mikrometer_rachenlehre`, `selbststaendig_arbeiten`, `wellen_richten`, `nachzentrieren`.
 
 Die Kachel stellt kein abrufbares Feldschema bereit; die Feldnamen folgen der Konvention der
 bestehenden Anbindungen derselben Agentur (`vorname`, `nachname`, `telefon`, `email` als
@@ -150,6 +155,50 @@ Standardfelder, alles Weitere als Zusatzfelder).
 HTTP 200 angenommen, Lead-IDs `6b06c3460d3b4be96c6e68cb` (Dreher) und
 `6b06c34d0d3b4be96c6e6f11` (Rundschleifer). Nachname „Testeintrag … (bitte löschen)“.
 
+**Testeintrag 2 (nach Umbau auf 5 Fragen):** erneut je Kachel eine Bewerbung über das echte
+Formular (Handy-Ansicht) – beide HTTP 200, Lead-IDs `6b119101a76f70b22c0d85b2` (Dreher) und
+`6b11910bbea38c2d4f4d9e80` (Rundschleifer), inkl. neuem Feld `selbststaendig_arbeiten`.
+Nachname „Testeintrag 2 … (bitte löschen)“. **Alle vier Testeinträge bitte löschen.**
+
+## Bilder
+
+Es gab noch keine Firmenfotos – alle Fotos auf der Seite und in den Creatives sind
+**KI-generierte Platzhalter** (dokumentarischer Werkstatt-Look, keine echten Mitarbeiter).
+Sobald echte Fotos da sind, einfach unter demselben Dateinamen ersetzen (Seite) bzw. in
+`creatives/fotos/` tauschen und neu rendern (Creatives). Meta kann KI-Bilder kennzeichnen.
+
+| Datei | Verwendung |
+|-------|------------|
+| `bilder/hero.jpg` / `hero-m.jpg` | Hero ohne Deeplink (Desktop / Handy) |
+| `bilder/hero-dreher.jpg` / `-m.jpg` | Hero bei `?stelle=dreher` |
+| `bilder/hero-rundschleifer.jpg` / `-m.jpg` | Hero bei `?stelle=rundschleifer` |
+| `bilder/stelle-dreher.jpg`, `stelle-rundschleifer.jpg` | Foto oben in der Stellenkarte |
+| `bilder/team.jpg`, `kleinteile.jpg` | Abschnitt „Arbeitsalltag“ |
+| `bilder/og-image.jpg` | Vorschaubild beim Teilen (1200 × 630) |
+
+## Creatives (Meta-Ads & Facebook)
+
+Gerendert aus HTML mit dem Original-Logo und den Seiten-Schriften:
+
+```bash
+node creatives/build.mjs            # alles
+node creatives/build.mjs dreher     # nur Dateien, deren Name „dreher“ enthält
+```
+
+| Datei | Format | Motiv |
+|-------|--------|-------|
+| `creatives/meta-ads/dreher-benefits-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | Dreher + Benefit-Kacheln (12:50 Uhr, 30 Tage Urlaub, +50 % Urlaubsgeld) |
+| `creatives/meta-ads/dreher-kein-akkord-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | „Kein Akkord. Eigener Arbeitsplatz. Fester Stundenlohn.“ |
+| `creatives/meta-ads/rundschleifer-benefits-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | Rundschleifer + Benefit-Kacheln |
+| `creatives/meta-ads/rundschleifer-kein-akkord-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | „Kein Akkord …“ |
+| `creatives/meta-ads/beide-freitag-1250-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | Beide Stellen, „Freitags 12:50 Uhr Feierabend“ |
+| `creatives/facebook/facebook-profilbild-1080x1080.png` | 1080×1080 | Original-Logo mittig, rund beschnitt-sicher |
+| `creatives/facebook/facebook-titelbild-1640x856.png` | 1640×856 | Inhalte im mittleren 1092×616-Bereich, unten rechts frei |
+
+Die 9:16-Varianten halten oben 270 px und unten 380 px frei (Meta-Story-/Reels-UI).
+Dreher-Motive → Anzeige auf `?stelle=dreher`, Rundschleifer-Motive → `?stelle=rundschleifer`,
+„beide“ → Seite ohne Parameter.
+
 ## Noch zu prüfen
 
 - **Impressum:** Name der Geschäftsführung fehlt (`[bitte ergänzen]` in `impressum.html`).
@@ -158,3 +207,4 @@ HTTP 200 angenommen, Lead-IDs `6b06c3460d3b4be96c6e68cb` (Dreher) und
 - **Datenschutzerklärung** ist ein Mustertext für diese Seite – bitte vom Kunden freigeben lassen.
 - Analytics-Snippet am Seitenende wie auf der Referenzseite (`data-website-id="gebhardt_maschinenbau_gmbh"`).
 - Es gibt keine E-Mail-Adresse – Kontakt läuft über die Telefonnummer.
+- **Fotos** sind KI-Platzhalter – durch echte Fotos aus dem Betrieb ersetzen, sobald vorhanden.

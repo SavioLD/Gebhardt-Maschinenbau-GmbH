@@ -1,0 +1,19 @@
+Gebhardt Karriereseite – Bilder
+===============================
+
+Original-Logo (unverändert):
+  gebhardt-logo-original.jpg  -> Original-Logo
+  gebhardt-logo.png           -> dasselbe Logo, nur Weißrand beschnitten und
+                                 für die Website verkleinert
+
+Website-Fotos (derzeit KI-generierte Platzhalter – keine echten Mitarbeiter):
+  hero.jpg / hero-m.jpg                     -> Hero ohne ?stelle= (Desktop / Handy)
+  hero-dreher.jpg / hero-dreher-m.jpg       -> Hero bei ?stelle=dreher
+  hero-rundschleifer.jpg / ...-m.jpg        -> Hero bei ?stelle=rundschleifer
+  stelle-dreher.jpg, stelle-rundschleifer.jpg -> Foto in der Stellenkarte (16:9)
+  team.jpg, kleinteile.jpg                  -> Abschnitt „Arbeitsalltag“
+  og-image.jpg                              -> Vorschaubild beim Teilen (1200 x 630)
+
+Echte Fotos austauschen: einfach unter DEMSELBEN Dateinamen ersetzen.
+Hero: Querformat, mind. ~1600 px breit (Handy-Version ~1000 px), Motiv eher RECHTS –
+links liegt der Text.

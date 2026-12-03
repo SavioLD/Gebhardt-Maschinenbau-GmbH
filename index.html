@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>Karriere bei Gebhardt Maschinenbau · Dreher / Zerspanungsmechaniker &amp; Rundschleifer (m/w/d) in Egelsbach</title>
-<meta name="description" content="Gebhardt Maschinenbau GmbH in Egelsbach sucht Dreher / Zerspanungsmechaniker und Rundschleifer (m/w/d). 37,5-Stunden-Woche, freitags bis 12:50 Uhr, 30 Tage Urlaub, Urlaubs- und Weihnachtsgeld. Jetzt in unter 60 Sekunden bewerben – ohne Lebenslauf." />
+<meta name="description" content="Gebhardt Maschinenbau GmbH in Egelsbach sucht Dreher / Zerspanungsmechaniker und Rundschleifer (m/w/d). Kein Akkord, fester Stundenlohn, 37,5-Stunden-Woche, freitags bis 12:50 Uhr, 30 Tage Urlaub, Urlaubs- und Weihnachtsgeld. Jetzt in unter 60 Sekunden bewerben – ohne Lebenslauf." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#1e2f3d" />
 <meta name="geo.region" content="DE-HE" />
@@ -17,9 +17,11 @@
 <meta property="og:locale" content="de_DE" />
 <meta property="og:site_name" content="Gebhardt Maschinenbau GmbH" />
 <meta property="og:title" content="Karriere bei Gebhardt Maschinenbau – Dreher &amp; Rundschleifer (m/w/d) in Egelsbach" />
-<meta property="og:description" content="37,5-Stunden-Woche, freitags bis 12:50 Uhr, 30 Tage Urlaub plus Urlaubs- und Weihnachtsgeld. Jetzt bewerben – ohne Anschreiben, ohne Lebenslauf." />
+<meta property="og:description" content="Kein Akkord, fester Stundenlohn, freitags bis 12:50 Uhr, 30 Tage Urlaub plus Urlaubs- und Weihnachtsgeld. Jetzt bewerben – ohne Anschreiben, ohne Lebenslauf." />
 <meta property="og:url" content="https://saviold.github.io/Gebhardt-Maschinenbau-GmbH/" />
-<meta property="og:image" content="https://saviold.github.io/Gebhardt-Maschinenbau-GmbH/bilder/gebhardt-logo.png" />
+<meta property="og:image" content="https://saviold.github.io/Gebhardt-Maschinenbau-GmbH/bilder/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 
 <!-- Schriften liegen selbst gehostet in fonts/ (keine Verbindung zu Google – DSGVO) -->
 <link rel="preload" href="fonts/exo2-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
@@ -109,7 +111,7 @@ img{max-width:100%;display:block}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;overflow:hidden;background:var(--brand-900);padding:0}
-.hero__media{position:absolute;inset:0;background-color:#15222d;background-image:var(--grad);background-size:cover;background-position:center}
+.hero__media{position:absolute;inset:0;background-color:#15222d;background-image:var(--grad);background-size:cover;background-position:65% 22%}
 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,34,45,.4),transparent 60%)}
 /* Logo-Zitat: Linie mit Schraffur am unteren Rand */
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--brand) 0 64%,transparent 64%),var(--hatch);z-index:2}
@@ -118,25 +120,30 @@ img{max-width:100%;display:block}
 .hero__panel{position:relative;flex:0 0 56%;max-width:660px;display:flex;flex-direction:column;justify-content:center;padding:150px 48px 60px;color:#fff}
 .hero__panel>*{text-shadow:0 1px 14px rgba(10,18,26,.5)}
 .hero__cta .btn,.hero__logo{text-shadow:none}
-.hero__panel::before{content:"";position:absolute;inset:0 auto 0 -100vw;width:calc(100vw + 62%);background:linear-gradient(112deg,rgba(21,34,45,.97) 0%,rgba(36,56,74,.93) 46%,rgba(59,86,107,.55) 100%);z-index:-1;border-radius:0 62% 62% 0 / 0 50% 50% 0;box-shadow:0 30px 80px rgba(21,34,45,.35)}
+.hero__panel::before{content:"";position:absolute;inset:0 auto 0 -100vw;width:calc(100vw + 96%);background:linear-gradient(100deg,rgba(21,34,45,.95) 0,rgba(24,38,50,.92) calc(100% - 430px),rgba(30,47,61,.8) calc(100% - 170px),rgba(36,56,74,.42) 100%);z-index:-1;border-radius:0 380px 380px 0 / 0 50% 50% 0;box-shadow:0 30px 80px rgba(21,34,45,.35)}
 .hero__logo{margin-bottom:26px;align-self:flex-start}
 .hero__logo .logo-plate img{height:58px}
 .hero__logo .brand__fallback b{font-family:var(--f-display);font-weight:900;font-size:36px;letter-spacing:.03em;color:var(--brand);line-height:1}
 .hero__logo .brand__fallback span{display:block;font-size:10px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--brand-light);margin-top:6px}
 .hero__eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-light);margin-bottom:16px}
 .hero__eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(0,174,239,.3)}
-.hero h1{color:#fff;font-size:clamp(30px,4.4vw,50px);font-weight:900;line-height:1.06}
+.hero h1{color:#fff;font-size:clamp(30px,4.4vw,50px);font-weight:900;line-height:1.06;hyphens:manual;overflow-wrap:break-word}
 .hero h1 em{font-style:normal;color:var(--brand)}
 .hero__sub{margin-top:16px;font-size:18px;font-weight:500;color:#e3ebf1;max-width:480px}
 .hero__cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
 .hero__reassure{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;font-weight:600;color:#d3dee6}
 .hero__reassure span{display:inline-flex;align-items:center;gap:7px}
 .hero__reassure svg{width:16px;height:16px;stroke:var(--brand)}
+/* Mobil: Foto als gut sichtbares Band oben, Text darunter auf Blaugrau.
+   Der Bildausschnitt je Stelle kommt per JS über --hero-pos. */
 @media(max-width:820px){
+  .hero{--hp:clamp(300px,62vw,460px)}
+  .hero__media{top:64px;bottom:auto;height:calc(var(--hp) - 64px);background-position:var(--hero-pos,75% 30%)}
+  .hero__media::after{background:linear-gradient(180deg,rgba(21,34,45,.3) 0%,rgba(21,34,45,0) 30%,rgba(21,34,45,0) 62%,#1e2f3d 100%)}
   .hero__inner{min-height:0}
-  .hero__panel{flex:1 1 100%;max-width:none;padding:96px 22px 50px}
-  .hero__panel::before{inset:0 -18px;width:auto;border-radius:0;background:linear-gradient(180deg,rgba(21,34,45,.82) 0%,rgba(33,51,67,.9) 100%)}
-  .hero__media::after{background:linear-gradient(180deg,rgba(21,34,45,.2),rgba(21,34,45,.55))}
+  .hero__logo{display:none}
+  .hero__panel{flex:1 1 100%;max-width:none;padding:calc(var(--hp) - 34px) 22px 50px}
+  .hero__panel::before{inset:calc(var(--hp) - 80px) -18px 0;width:auto;border-radius:0;box-shadow:none;background:linear-gradient(180deg,rgba(30,47,61,0) 0,#1e2f3d 56px,#22364a 100%)}
 }
 
 /* ---------- trust band ---------- */
@@ -164,11 +171,15 @@ section[id],.form-card{scroll-margin-top:80px}
 .job-grid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:920px){.job-grid[data-count]{grid-template-columns:minmax(0,1fr)}}
 .job{position:relative;display:flex;flex-direction:column;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:34px 32px;overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.job::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--brand) 0 70%,transparent 70%),var(--hatch)}
+.job::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;z-index:2;background:linear-gradient(90deg,var(--brand) 0 70%,transparent 70%),var(--hatch)}
+.job__photo{position:relative;margin:-34px -32px 0;aspect-ratio:16/9;overflow:hidden;background:var(--panel-2)}
+.job__photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.job:hover .job__photo img{transform:scale(1.03)}
+.job__photo + .job__icon{position:relative;z-index:1;margin-top:-30px;background:#fff;border:1.5px solid var(--line-strong);box-shadow:0 8px 22px rgba(21,34,45,.16)}
 .job:hover{transform:translateY(-5px);border-color:var(--brand);box-shadow:var(--shadow)}
 .job__icon{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);border:1px solid var(--line-strong);margin-bottom:18px}
 .job__icon svg{width:27px;height:27px;stroke:var(--brand-700)}
-.job h3{font-size:23px;margin-bottom:4px}
+.job h3{font-size:23px;margin-bottom:4px;hyphens:manual;overflow-wrap:break-word}
 .job__meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 20px}
 .tag{font-size:11.5px;font-weight:700;color:var(--brand-700);background:var(--brand-soft);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
 .job h4{font-family:var(--f-display);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:10px}
@@ -190,6 +201,31 @@ section[id],.form-card{scroll-margin-top:80px}
 .benefit__ic svg{width:23px;height:23px;stroke:var(--brand-700)}
 .benefit b{font-family:var(--f-display);font-weight:800;font-size:17px;display:block;margin-bottom:6px;color:var(--brand-900)}
 .benefit p{font-size:14.5px;color:var(--ink-soft);font-weight:400}
+
+/* ---------- arbeitsalltag ---------- */
+.day{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center;margin-top:44px}
+.day__media{position:relative;margin-bottom:34px}
+.day__main{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1400/984;background:var(--panel-2)}
+.day__main img,.day__inset img{width:100%;height:100%;object-fit:cover}
+.day__inset{position:absolute;right:-22px;bottom:-34px;width:36%;aspect-ratio:700/869;border-radius:12px;overflow:hidden;border:5px solid #fff;box-shadow:var(--shadow);background:var(--panel-2)}
+.day__badge{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:9px;background:rgba(21,34,45,.86);color:#fff;font-family:var(--f-display);font-weight:800;font-size:14px;padding:9px 14px;border-radius:9px}
+.day__badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(0,174,239,.3)}
+.timeline{list-style:none;position:relative}
+.timeline li{position:relative;display:grid;grid-template-columns:62px 1fr;gap:30px;padding-bottom:22px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:72px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.timeline li::after{content:"";position:absolute;left:76px;top:24px;bottom:2px;width:2px;background:var(--panel-2)}
+.timeline li:last-child::after{display:none}
+.timeline time{font-family:var(--f-display);font-weight:900;font-size:17px;color:var(--brand-700);line-height:1.4;text-align:right}
+.timeline b{display:block;font-family:var(--f-display);font-weight:800;font-size:17px;color:var(--brand-900);line-height:1.3;margin-bottom:3px}
+.timeline p{font-size:14.5px;color:var(--ink-soft);font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.fact{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 15px;border-top:3px solid var(--brand)}
+.fact b{display:block;font-family:var(--f-display);font-weight:800;font-size:15.5px;color:var(--brand-900);line-height:1.2;margin-bottom:3px}
+.fact span{display:block;font-size:13px;color:var(--ink-mute);font-weight:500;line-height:1.4}
+@media(max-width:920px){.day__grid{grid-template-columns:minmax(0,1fr);gap:40px}.day__media{max-width:620px}}
+@media(max-width:560px){.facts{grid-template-columns:1fr}.day__inset{right:-6px;bottom:-28px;width:34%;border-width:4px}.timeline li{grid-template-columns:50px 1fr;gap:26px}.timeline li::before{left:58px}.timeline li::after{left:62px}.timeline time{font-size:15.5px}}
 
 /* ---------- process ---------- */
 .process{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -218,7 +254,7 @@ section[id],.form-card{scroll-margin-top:80px}
 .apply__contact a{color:var(--brand-700);font-weight:700;text-decoration:underline;white-space:nowrap}
 .form-card__head{padding:24px 32px 0}
 .progress{height:6px;background:var(--panel-2);border-radius:999px;overflow:hidden}
-.progress__bar{height:100%;width:16.6%;background:var(--brand);border-radius:999px;transition:width .35s ease}
+.progress__bar{height:100%;width:14.3%;background:var(--brand);border-radius:999px;transition:width .35s ease}
 .progress__label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-mute);margin-top:10px;font-weight:600}
 
 /* Feste Mindesthöhe: der Container ist über alle Schritte gleich hoch,
@@ -305,6 +341,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
   .shell{padding:0 18px}
   section{padding:52px 0}
   .topbar__inner{height:58px}
+  .hero__media{top:58px;height:calc(var(--hp) - 58px)}
   .brand__logo{height:38px}
   .brand__name{font-size:20px}
   .topbar .brand__sub{display:none}
@@ -324,6 +361,8 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
   .job-grid,.benefit-grid,.steps{margin-top:30px}
   .benefit-grid,.steps{gap:16px}
   .job{padding:28px 20px 24px}
+  .job__photo{margin:-28px -20px 0}
+  .day__grid{margin-top:30px}
   .job h3{font-size:21px}
   .midcta__in{padding:34px 0;gap:18px}
   .midcta .btn{width:100%}
@@ -368,6 +407,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
     <nav class="topbar__nav" aria-label="Hauptnavigation">
       <a class="navlink" href="#stellen">Offene Stellen</a>
       <a class="navlink" href="#benefits">Warum Gebhardt</a>
+      <a class="navlink" href="#arbeitsalltag">Arbeitsalltag</a>
       <a class="navlink" href="#ablauf">Ablauf</a>
       <a class="btn btn--primary btn--sm" href="#bewerbung"><span class="cta-long">Jetzt bewerben</span><span class="cta-short">Bewerben</span></a>
     </nav>
@@ -391,7 +431,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
         </div>
         <span class="hero__eyebrow"><span class="dot"></span>Egelsbach · Wir stellen ein</span>
         <h1 id="heroTitle">Dreher &amp; Rundschleifer <em>(m/w/d)</em> gesucht</h1>
-        <p class="hero__sub" id="heroSub">37,5-Stunden-Woche, freitags um 12:50&nbsp;Uhr Feierabend und 30 Tage Urlaub. Bewirb dich in unter 60&nbsp;Sekunden – ganz ohne Anschreiben und Lebenslauf.</p>
+        <p class="hero__sub" id="heroSub">Kein Akkord, fester Stundenlohn, 30 Tage Urlaub – und freitags um 12:50&nbsp;Uhr Feierabend. Bewirb dich in unter 60&nbsp;Sekunden, ganz ohne Anschreiben und Lebenslauf.</p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="#bewerbung">Jetzt bewerben
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -412,10 +452,10 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
 <div class="trust">
   <div class="shell">
     <div class="trust__grid">
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M4 21V11l5 3v-3l5 3v-3l5 3V4h2v17"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></svg><div><b>Seit über 35 Jahren</b><span>Maschinenbau aus Egelsbach</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.6a4.2 4.2 0 1 0 0 6.8"/><path d="M7 10.6h6M7 13.4h6"/></svg><div><b>Kein Akkord</b><span>Fester Stundenlohn</span></div></div>
       <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>37,5-Std.-Woche</b><span>Freitags bis 12:50 Uhr</span></div></div>
       <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><div><b>30 Tage Urlaub</b><span>Plus Urlaubs- &amp; Weihnachtsgeld</span></div></div>
-      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><div><b>Parkplatz</b><span>Direkt an der Firma</span></div></div>
+      <div class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>Kleines Team</b><span>Seit über 35 Jahren in Egelsbach</span></div></div>
     </div>
   </div>
 </div>
@@ -436,15 +476,47 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
 <section id="benefits">
   <div class="shell">
     <span class="kicker">Warum Gebhardt</span>
-    <h2 class="sec-title">Gutes Handwerk. Und freitags um 12:50&nbsp;Uhr Feierabend.</h2>
-    <p class="sec-lead">Seit über 35 Jahren fertigen wir in Egelsbach Maschinenteile – Walzen, Wellen und Achsen, unter anderem für die Druckindustrie. Einzelteile und Kleinserien statt Fließband: Bei uns zählt, was du an der Maschine kannst.</p>
+    <h2 class="sec-title">Fester Stundenlohn. Kein Akkord. Und freitags um 12:50&nbsp;Uhr Feierabend.</h2>
+    <p class="sec-lead">Seit über 35 Jahren fertigen wir in Egelsbach Maschinenteile – Walzen, Wellen und Achsen, unter anderem für die Druckindustrie. Einzelteile und Kleinserien statt Fließband und Akkord: Bei uns zählt, was du an der Maschine kannst.</p>
     <div class="benefit-grid">
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div><b>Freitags um 12:50&nbsp;Uhr Feierabend</b><p>37,5-Stunden-Woche: Bei uns beginnt das Wochenende schon am Freitagmittag.</p></div>
       <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div><b>30 Tage Urlaub</b><p>Volle 30 Urlaubstage im Jahr – Zeit, die ganz dir gehört.</p></div>
       <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><b>Urlaubsgeld mit 50&nbsp;% Zuschlag</b><p>Obendrauf gibt es Urlaubsgeld – mit 50&nbsp;% Urlaubsgeldzuschlag.</p></div>
       <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S9.5 3 7 3a2.5 2.5 0 0 0 0 5"/><path d="M12 8s2.5-5 5-5a2.5 2.5 0 0 1 0 5"/></svg></div><b>Weihnachtsgeld</b><p>Gestaffelt nach Betriebszugehörigkeit – Treue zahlt sich bei uns aus.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><b>37,5-Stunden-Woche</b><p>2,5 Stunden weniger als die klassische 40-Stunden-Woche.</p></div>
-      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div><b>Freitags bis 12:50&nbsp;Uhr</b><p>Bei uns beginnt das Wochenende schon am Freitagmittag.</p></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.6a4.2 4.2 0 1 0 0 6.8"/><path d="M7 10.6h6M7 13.4h6"/></svg></div><b>Kein Akkord – fester Stundenlohn</b><p>Du arbeitest auf Stundenlohn-Basis. Saubere Arbeit zählt, nicht Stückzahlen.</p></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 6.6 16 4l-2 2h-4L8 4 3.6 6.6a1 1 0 0 0-.4 1.3l1.5 3a1 1 0 0 0 1.2.5L7 11v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9l1.1.4a1 1 0 0 0 1.2-.5l1.5-3a1 1 0 0 0-.4-1.3z"/></svg></div><b>Arbeitskleidung gestellt</b><p>Deine Arbeitskleidung bekommst du von uns – einfach umziehen und loslegen.</p></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 13V9h10v4"/><circle cx="12" cy="5" r="2"/></svg></div><b>Dein eigener Arbeitsplatz</b><p>Jeder hat bei uns seinen eigenen Arbeitsplatz und arbeitet eigenständig.</p></div>
+      <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><b>Chef täglich ansprechbar</b><p>Kleiner, lokaler Betrieb: Der Chef hat jeden Tag mit allen Kontakt.</p></div>
       <div class="benefit reveal"><div class="benefit__ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><b>Parkplatz direkt an der Firma</b><p>Kein Suchen, kein langer Fußweg – geparkt wird in unmittelbarer Firmennähe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARBEITSALLTAG ============ -->
+<section class="day" id="arbeitsalltag">
+  <div class="shell">
+    <span class="kicker">Arbeitsalltag</span>
+    <h2 class="sec-title">Klein, lokal, familiär – und jeder hat seinen eigenen Platz.</h2>
+    <p class="sec-lead">Kein Fließband, kein Akkord: Du arbeitest selbstständig an deinem eigenen Arbeitsplatz, im festen Stundenlohn. Viele Kollegen bleiben bei uns bis zur Rente – weil das Miteinander stimmt.</p>
+    <div class="day__grid">
+      <div class="day__media reveal">
+        <div class="day__main"><img src="bilder/team.jpg" width="1400" height="984" loading="lazy" decoding="async" alt="Zwei Kollegen lachen gemeinsam an einer Drehmaschine" /></div>
+        <span class="day__badge">Gutes Miteinander</span>
+        <div class="day__inset"><img src="bilder/kleinteile.jpg" width="700" height="869" loading="lazy" decoding="async" alt="Dreher prüft ein frisch gedrehtes Kleinteil" /></div>
+      </div>
+      <div class="reveal">
+        <ol class="timeline">
+          <li><time>7:00</time><div><b>Arbeitsbeginn</b><p>Umziehen und los – deine Arbeitskleidung stellen wir.</p></div></li>
+          <li><time>ab 7</time><div><b>An deiner Maschine</b><p>Reparaturteile und Neuteile: lange Teile genauso wie Kleinteile. Du arbeitest selbstständig an deinem eigenen Arbeitsplatz.</p></div></li>
+          <li><time>2×</time><div><b>Zwei Pausen</b><p>Feste Pausen am Tag. Der Chef ist jeden Tag in der Werkstatt und für alle ansprechbar.</p></div></li>
+          <li><time>16:00</time><div><b>Feierabend</b><p>Klassisch 8 Stunden – und freitags ist schon um 12:50&nbsp;Uhr Schluss.</p></div></li>
+        </ol>
+        <div class="facts">
+          <div class="fact"><b>Kein Akkord</b><span>Fester Stundenlohn</span></div>
+          <div class="fact"><b>Abwechslung</b><span>Reparatur &amp; Neuteile</span></div>
+          <div class="fact"><b>Bis zur Rente</b><span>Viele bleiben gerne</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -455,7 +527,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
     <span class="kicker">So läuft's ab</span>
     <h2 class="sec-title">In drei Schritten zu Gebhardt.</h2>
     <div class="steps">
-      <div class="step reveal"><b>Kurz bewerben</b><p>Stelle wählen, vier kurze Fragen beantworten, Kontaktdaten hinterlassen – fertig. Kein Lebenslauf, kein Anschreiben.</p></div>
+      <div class="step reveal"><b>Kurz bewerben</b><p>Stelle wählen, fünf kurze Fragen beantworten, Kontaktdaten hinterlassen – fertig. Kein Lebenslauf, kein Anschreiben.</p></div>
       <div class="step reveal"><b>Wir melden uns persönlich</b><p>Du bekommst schnell eine Rückmeldung, und wir klären erste Fragen kurz und unkompliziert am Telefon.</p></div>
       <div class="step reveal"><b>Kennenlernen vor Ort</b><p>Du schaust dir Werkstatt, Maschinen und Team in Egelsbach an – und wenn's passt, machen wir dir ein Angebot.</p></div>
     </div>
@@ -493,7 +565,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
     <div class="form-card">
       <div class="form-card__head">
         <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
-        <div class="progress__label"><span id="stepLabel">Schritt 1 von 6</span><span>~60 Sek.</span></div>
+        <div class="progress__label"><span id="stepLabel">Schritt 1 von 7</span><span>~60 Sek.</span></div>
       </div>
 
       <form class="form-card__body" id="applyForm" novalidate>
@@ -564,11 +636,12 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
       <h2 class="sec-title" style="margin:0 auto">Kurz &amp; knapp beantwortet</h2>
     </div>
     <div class="faq">
-      <details><summary>Brauche ich einen Lebenslauf?</summary><div class="faq__a">Nein. Für die Bewerbung reichen die Angaben im Formular – die Stelle, vier kurze Fragen und deine Kontaktdaten. Es gibt bewusst keinen Datei-Upload: Alles Weitere besprechen wir persönlich.</div></details>
+      <details><summary>Brauche ich einen Lebenslauf?</summary><div class="faq__a">Nein. Für die Bewerbung reichen die Angaben im Formular – die Stelle, fünf kurze Fragen und deine Kontaktdaten. Es gibt bewusst keinen Datei-Upload: Alles Weitere besprechen wir persönlich.</div></details>
       <details><summary>Welche Voraussetzungen muss ich mitbringen?</summary><div class="faq__a" id="faqVoraussetzungen">Die Voraussetzungen stehen direkt in der jeweiligen Stellenbeschreibung weiter oben.</div></details>
-      <details><summary>Wie sind die Arbeitszeiten?</summary><div class="faq__a">Du arbeitest 37,5 Stunden pro Woche – und freitags ist bei uns schon um 12:50&nbsp;Uhr Feierabend. Dazu kommen 30 Tage Urlaub im Jahr.</div></details>
+      <details><summary>Wie sind die Arbeitszeiten?</summary><div class="faq__a">Montag bis Donnerstag arbeitest du von 7 bis 16&nbsp;Uhr – klassisch 8 Stunden mit zwei Pausen. Freitags ist schon um 12:50&nbsp;Uhr Feierabend; zusammen sind das 37,5 Stunden pro Woche. Dazu kommen 30 Tage Urlaub im Jahr.</div></details>
+      <details><summary>Wird bei euch im Akkord gearbeitet?</summary><div class="faq__a">Nein. Bei uns gibt es keinen Akkord – du arbeitest auf Stundenlohn-Basis, an deinem eigenen Arbeitsplatz. Die Arbeitskleidung stellen wir.</div></details>
       <details><summary>Wie schnell bekomme ich eine Rückmeldung?</summary><div class="faq__a">Wir melden uns persönlich und schnell – in der Regel telefonisch für ein kurzes, lockeres Erstgespräch.</div></details>
-      <details><summary>Was macht Gebhardt Maschinenbau?</summary><div class="faq__a">Wir sind ein Maschinenbau-Betrieb aus Egelsbach und fertigen seit über 35 Jahren Maschinenteile – vor allem Walzen, Wellen und Achsen, unter anderem für die Druckindustrie. Gedreht und geschliffen wird bei uns im eigenen Haus, meist als Einzelteil oder Kleinserie.</div></details>
+      <details><summary>Was macht Gebhardt Maschinenbau?</summary><div class="faq__a">Wir sind ein Maschinenbau-Betrieb aus Egelsbach und fertigen seit über 35 Jahren Maschinenteile – vor allem Walzen, Wellen und Achsen, unter anderem für die Druckindustrie. Gedreht und geschliffen wird bei uns im eigenen Haus, meist als Einzelteil oder Kleinserie – Reparaturteile genauso wie Neuteile. Wir sind ein kleiner, lokaler Betrieb; viele Kollegen bleiben bis zur Rente.</div></details>
       <details><summary>Wer sieht meine Daten?</summary><div class="faq__a">Nur die für das Recruiting zuständigen Personen bei der Gebhardt Maschinenbau GmbH. Deine Daten werden gemäß Art. 6 Abs. 1 lit. a DSGVO ausschließlich zur Bearbeitung deiner Bewerbung verwendet. Mehr dazu in der <a href="datenschutz.html" style="text-decoration:underline">Datenschutzerklärung</a>.</div></details>
     </div>
   </div>
@@ -635,33 +708,45 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
                          wird mit "nicht erfüllt – " markiert übertragen.
        optionen[].v -> exakt dieser Text landet in der Lead Table.
      ===================================================================== */
+  /* Für beide Stellen gleich: Selbstständigkeit ist Pflicht. */
+  var FRAGE_SELBSTSTAENDIG = { field:"selbststaendig_arbeiten", label:"Selbstständiges Arbeiten", pflicht:true,
+    kriterium:"Selbstständiges Arbeiten an der Maschine",
+    titel:"Arbeitest du selbstständig an deiner Maschine?",
+    hint:"Bei uns hat jeder seinen eigenen Arbeitsplatz und arbeitet eigenständig.",
+    optionen:[
+      { t:"Ja, komplett selbstständig", s:"Einrichten, Bearbeiten, Messen", v:"Arbeitet komplett selbstständig", ok:1 },
+      { t:"Ja – bei ganz Neuem frage ich kurz nach", v:"Arbeitet selbstständig, fragt bei ganz neuen Teilen kurz nach", ok:1 },
+      { t:"Nein, ich arbeite lieber nach genauer Anweisung", v:"Arbeitet lieber nach genauer Anweisung" }
+    ] };
+
   var JOBS = [
     {
       key:"dreher",
       title:"Dreher / Zerspanungsmechaniker (m/w/d)",
       kurz:"Dreher / Zerspanungsmechaniker",
       icon:ICONS.drehen,
+      foto:"bilder/stelle-dreher.jpg", fotoAlt:"Dreher an einer konventionellen Drehmaschine mit Lünette",
       teaser:"Konventionelles Drehen · Wellen, Rohre, Achsen",
-      hook:"Einzelteile und Kleinserien an konventionellen Drehmaschinen – Wellen, Rohre und Achsen bis 2 m Länge.",
+      hook:"Einzelteile und Kleinserien an konventionellen Drehmaschinen – lange Wellen bis 2 m genauso wie Kleinteile.",
       aliase:["dreher","dreherin","zerspanungsmechaniker","zerspanungsmechanikerin","zerspaner","zerspanung","drehen"],
       webhook:"https://api-v2.lead-table.com/api/webhook/generic/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0YWJsZUlEIjoiNmIwNmJlMzU1MTVmZTg1OWE1MjYyMDNiIiwiY3VzdG9tZXJJRCI6IjZiMDZiZTFkYmY0Yjc4ZTY4NzBkM2EwYyIsImFnZW5jeUlEIjoiNjliZDc3NzVlNGQxN2IzOGVkNjUzZDE2IiwidHlwIjoid2ViaG9vayIsImlhdCI6MTc5NTYwNDAyMX0.xuQBle5_uhIdXFmhbf1DyZeqL-o8TnJfeIVo8Z9KLHI",
-      tags:["Vollzeit · 37,5 Std.","Egelsbach","Konventionelles Drehen"],
+      tags:["Vollzeit · 37,5 Std.","Egelsbach","Kein Akkord","Konventionelles Drehen"],
       aufgaben:[
-        "Zerspanen an konventionellen Drehmaschinen",
+        "Selbstständiges Arbeiten an deinem eigenen Arbeitsplatz an der konventionellen Drehmaschine",
         "Drehen von Einzelteilen und Kleinserien – meist Wellen, Rohre und Achsen",
-        "Bearbeitung langer Teile von 0,5 bis 2 m Länge, abgestützt mit Lünetten",
+        "Reparaturteile und Neuteile: lange Teile von 0,5 bis 2 m mit Lünette genauso wie Kleinteile",
         "Maßkontrolle mit dem Mikrometer"
       ],
       fragen:[
-        { field:"erfahrung_drehen", label:"Erfahrung im Drehen", pflicht:true,
-          kriterium:"Erfahrung im Drehen von Einzelteilen und Kleinserien an konventionellen Drehmaschinen (Wellen, Rohre, Achsen)",
-          titel:"Wie viel Erfahrung hast du im Drehen?",
-          hint:"An konventionellen Drehmaschinen – meist Wellen, Rohre und Achsen.",
+        { field:"erfahrung_drehen", label:"Berufserfahrung im Drehen", pflicht:true,
+          kriterium:"Berufserfahrung im Drehen von Einzelteilen und Kleinserien an konventionellen Drehmaschinen (Wellen, Rohre, Achsen)",
+          titel:"Wie viel Berufserfahrung hast du im Drehen?",
+          hint:"An konventionellen Drehmaschinen – nach der Ausbildung.",
           optionen:[
-            { t:"Mehrere Jahre", s:"Einzelteile & Kleinserien", v:"Mehrjährige Erfahrung im konventionellen Drehen von Einzelteilen und Kleinserien", ok:1 },
-            { t:"Erste Erfahrungen", s:"z. B. aus Ausbildung oder ersten Berufsjahren", v:"Erste Erfahrungen im konventionellen Drehen von Einzelteilen und Kleinserien", ok:1 },
-            { t:"Nur an CNC-Drehmaschinen", v:"Dreh-Erfahrung nur an CNC-Maschinen, nicht konventionell" },
-            { t:"Keine Erfahrung im Drehen", v:"Keine Erfahrung im Drehen" }
+            { t:"Mehrere Jahre", s:"Einzelteile & Kleinserien", v:"Mehrjährige Berufserfahrung im konventionellen Drehen", ok:1 },
+            { t:"1–2 Jahre", s:"nach der Ausbildung", v:"1–2 Jahre Berufserfahrung im konventionellen Drehen", ok:1 },
+            { t:"Nur aus der Ausbildung", s:"noch keine Berufserfahrung", v:"Dreh-Erfahrung nur aus der Ausbildung, keine Berufserfahrung" },
+            { t:"Nur CNC oder keine Erfahrung", v:"Keine Berufserfahrung im konventionellen Drehen" }
           ] },
         { field:"luenetten", label:"Umgang mit Lünetten", pflicht:true,
           kriterium:"Erfahrung im Umgang mit Lünetten – unsere Teile sind meist 0,5 bis 2 m lang",
@@ -681,6 +766,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
             { t:"Ja, schon öfter gemacht", v:"Hat schon öfter mit dem Mikrometer gemessen", ok:1 },
             { t:"Nein", v:"Keine Erfahrung im Messen mit dem Mikrometer" }
           ] },
+        FRAGE_SELBSTSTAENDIG,
         { field:"zyklenprogrammierung", label:"Zyklenprogrammierung", pflicht:false,
           kriterium:"Kenntnisse in Zyklenprogrammierung",
           titel:"Kennst du dich mit Zyklenprogrammierung aus?",
@@ -697,26 +783,28 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
       title:"Rundschleifer (m/w/d)",
       kurz:"Rundschleifer",
       icon:ICONS.schleifen,
+      foto:"bilder/stelle-rundschleifer.jpg", fotoAlt:"Rundschleifer an seiner Rundschleifmaschine",
       teaser:"Walzen, Wellen, Lagersitze · zwischen Spitzen",
       hook:"Walzen, Wellen und Lagersitze zwischen Spitzen schleifen – aus Stahl, VA oder verchromt.",
       aliase:["rundschleifer","rundschleiferin","rundschleifen","schleifer","schleiferin","schleifen"],
       webhook:"https://api-v2.lead-table.com/api/webhook/generic/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0YWJsZUlEIjoiNmIwNmJlNDgwZDNiNGJlOTZjNjM4N2NjIiwiY3VzdG9tZXJJRCI6IjZiMDZiZTFkYmY0Yjc4ZTY4NzBkM2EwYyIsImFnZW5jeUlEIjoiNjliZDc3NzVlNGQxN2IzOGVkNjUzZDE2IiwidHlwIjoid2ViaG9vayIsImlhdCI6MTc5NTYwNDA0MH0.KyaLT-QTvPY73A7-mDLwwseN6gVOJcwaa9GZaV1uK7k",
-      tags:["Vollzeit · 37,5 Std.","Egelsbach","Rundschleifen"],
+      tags:["Vollzeit · 37,5 Std.","Egelsbach","Kein Akkord","Rundschleifen"],
       aufgaben:[
-        "Schleifen von Walzen, Wellen und Lagersitzen",
-        "Teile zwischen Spitzen schleifen",
-        "Bearbeitung von Teilen aus Stahl, VA oder verchromt",
+        "Selbstständiges Arbeiten an deinem eigenen Arbeitsplatz an der Rundschleifmaschine",
+        "Schleifen von Walzen, Wellen und Lagersitzen zwischen Spitzen",
+        "Reparaturteile und Neuteile aus Stahl, VA oder verchromt – lange Teile genauso wie Kleinteile",
         "Maßkontrolle mit Mikrometer und Rachenlehren"
       ],
       fragen:[
-        { field:"erfahrung_rundschleifen", label:"Erfahrung im Rundschleifen", pflicht:true,
-          kriterium:"Erfahrung im Rundschleifen zwischen Spitzen – Teile aus Stahl, VA oder verchromt",
-          titel:"Wie viel Erfahrung hast du im Rundschleifen?",
-          hint:"Walzen, Wellen und Lagersitze zwischen Spitzen – meist aus Stahl, VA oder verchromt.",
+        { field:"erfahrung_rundschleifen", label:"Berufserfahrung im Rundschleifen", pflicht:true,
+          kriterium:"Berufserfahrung im Rundschleifen zwischen Spitzen – Teile aus Stahl, VA oder verchromt",
+          titel:"Wie viel Berufserfahrung hast du im Rundschleifen?",
+          hint:"Zwischen Spitzen – nach der Ausbildung.",
           optionen:[
-            { t:"Mehrere Jahre", s:"zwischen Spitzen · Stahl, VA, verchromt", v:"Mehrjährige Erfahrung im Rundschleifen zwischen Spitzen", ok:1 },
-            { t:"Erste Erfahrungen", s:"z. B. aus Ausbildung oder ersten Berufsjahren", v:"Erste Erfahrungen im Rundschleifen zwischen Spitzen", ok:1 },
-            { t:"Bisher kein Rundschleifen", s:"z. B. nur Flachschleifen oder anderes", v:"Keine Erfahrung im Rundschleifen" }
+            { t:"Mehrere Jahre", s:"zwischen Spitzen · Stahl, VA, verchromt", v:"Mehrjährige Berufserfahrung im Rundschleifen zwischen Spitzen", ok:1 },
+            { t:"1–2 Jahre", s:"nach der Ausbildung", v:"1–2 Jahre Berufserfahrung im Rundschleifen zwischen Spitzen", ok:1 },
+            { t:"Nur aus der Ausbildung", s:"noch keine Berufserfahrung", v:"Rundschleif-Erfahrung nur aus der Ausbildung, keine Berufserfahrung" },
+            { t:"Bisher kein Rundschleifen", v:"Keine Erfahrung im Rundschleifen" }
           ] },
         { field:"messen_mikrometer_rachenlehre", label:"Messen mit Mikrometer & Rachenlehre", pflicht:true,
           kriterium:"Sicheres Messen mit Mikrometer und Rachenlehren",
@@ -728,6 +816,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
             { t:"Nur mit der Rachenlehre", v:"Misst nur mit der Rachenlehre, nicht mit dem Mikrometer" },
             { t:"Mit keinem von beiden", v:"Keine Erfahrung mit Mikrometer und Rachenlehre" }
           ] },
+        FRAGE_SELBSTSTAENDIG,
         { field:"wellen_richten", label:"Richten von Wellen", pflicht:false,
           kriterium:"Erfahrung im Richten von Wellen",
           titel:"Hast du schon Wellen gerichtet?",
@@ -752,9 +841,12 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
 
   /* Für alle Stellen gleich – kommt aus den Benefits des Kunden. */
   var BIETEN = [
+    "Kein Akkord – fester Stundenlohn",
     "30 Tage Urlaub und Urlaubsgeld mit 50 % Urlaubsgeldzuschlag",
     "Weihnachtsgeld, gestaffelt nach Betriebszugehörigkeit",
     "37,5-Stunden-Woche – freitags bis 12:50 Uhr",
+    "Arbeitskleidung wird gestellt",
+    "Eigener Arbeitsplatz in einem kleinen, familiären Team",
     "Parkplatz in unmittelbarer Firmennähe"
   ];
 
@@ -762,6 +854,9 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
   function wunschKriterien(job){ return job.fragen.filter(function(q){ return !q.pflicht; }).map(function(q){ return q.kriterium; }); }
   function jobByKey(k){ for (var i=0;i<JOBS.length;i++){ if (JOBS[i].key===k) return JOBS[i]; } return null; }
   function jobByTitle(t){ for (var i=0;i<JOBS.length;i++){ if (JOBS[i].title===t) return JOBS[i]; } return null; }
+  /* Nur für die Anzeige: weicher Trennstrich, damit lange Berufsnamen auf
+     schmalen Handys nicht über den Rand laufen. Payload bleibt unverändert. */
+  function trenn(t){ return String(t).replace("Zerspanungsmechaniker","Zerspanungs\u00ADmechaniker"); }
   function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
   /* ---------- Original-Logo laden (Fallback: Schriftzug) ---------- */
@@ -788,22 +883,25 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
   loadLogo(document.getElementById("logoFooter"), LOGOS);
 
   /* ---------- Hero-Foto ----------
-     Je Stelle ein eigenes Bild; ohne Deeplink das allgemeine. Fehlt eine
-     Datei, bleibt der blaugraue Verlauf stehen – nie ein kaputtes Bild. */
+     Je Stelle ein eigenes Bild; ohne Deeplink das allgemeine. Mobil wird
+     die kleinere Datei (-m) geladen und über --hero-pos der Ausschnitt
+     auf die Person gelegt. Fehlt eine Datei, bleibt der blaugraue
+     Verlauf stehen – nie ein kaputtes Bild. */
   var HERO_IMG = {
-    "":              "bilder/hero.jpg",
-    "dreher":        "bilder/hero-dreher.jpg",
-    "rundschleifer": "bilder/hero-rundschleifer.jpg"
+    "":              { d:"bilder/hero.jpg",               m:"bilder/hero-m.jpg",               pos:"88% 30%" },
+    "dreher":        { d:"bilder/hero-dreher.jpg",        m:"bilder/hero-dreher-m.jpg",        pos:"92% 30%" },
+    "rundschleifer": { d:"bilder/hero-rundschleifer.jpg", m:"bilder/hero-rundschleifer-m.jpg", pos:"100% 30%" }
   };
+  var isMobile = window.matchMedia && window.matchMedia("(max-width:820px)").matches;
   function setHeroBild(key){
     var media = document.getElementById("heroMedia");
     var cands = [HERO_IMG[key || ""], HERO_IMG[""]].filter(Boolean);
     (function tryNext(i){
       if (i >= cands.length) return;
-      var probe = new Image();
-      probe.onload  = function(){ media.style.backgroundImage = "url('" + cands[i] + "')"; };
+      var c = cands[i], url = isMobile ? c.m : c.d, probe = new Image();
+      probe.onload  = function(){ media.style.setProperty("--hero-pos", c.pos); media.style.backgroundImage = "url('" + url + "')"; };
       probe.onerror = function(){ tryNext(i+1); };
-      probe.src = cands[i];
+      probe.src = url;
     })(0);
   }
 
@@ -814,8 +912,9 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
     grid.innerHTML = JOBS.map(function(j){
       var wunsch = wunschKriterien(j);
       return '<article class="job reveal" data-job="'+j.key+'">'
+        + (j.foto ? '<div class="job__photo"><img src="'+j.foto+'" width="1100" height="619" loading="lazy" decoding="async" alt="'+esc(j.fotoAlt||j.title)+'" /></div>' : '')
         + '<div class="job__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+j.icon+'</svg></div>'
-        + '<h3>'+esc(j.title)+'</h3>'
+        + '<h3>'+esc(trenn(j.title))+'</h3>'
         + '<div class="job__meta">'+j.tags.map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("")+'</div>'
         + '<h4>Deine Aufgaben</h4><ul>'+j.aufgaben.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
         + '<h4>Das setzen wir voraus</h4><ul class="job__must">'+pflichtKriterien(j).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
@@ -863,7 +962,7 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
     grid.innerHTML = JOBS.map(function(j,i){
       return '<label class="choice"><input type="radio" name="stelle" value="'+esc(j.title)+'" data-key="'+j.key+'" />'
         + '<span class="key">'+KEYS.charAt(i)+'</span>'
-        + '<span>'+esc(j.title)+'<small>'+esc(j.teaser)+'</small></span></label>';
+        + '<span>'+esc(trenn(j.title))+'<small>'+esc(j.teaser)+'</small></span></label>';
     }).join("");
   })();
 
@@ -1039,8 +1138,8 @@ footer{padding:52px 0 36px;background:var(--brand-900);color:#d3dee6}
     var needle = raw.toLowerCase().trim(), hit = null;
     JOBS.forEach(function(j){ if (!hit && (j.key===needle || j.aliase.indexOf(needle)!==-1)) hit = j; });
     if (!hit) return;
-    document.getElementById("heroTitle").textContent = hit.title;
-    document.getElementById("heroSub").textContent   = hit.hook + " 37,5-Stunden-Woche, freitags bis 12:50 Uhr. Bewirb dich in unter 60 Sekunden – ohne Anschreiben und Lebenslauf.";
+    document.getElementById("heroTitle").textContent = trenn(hit.title);
+    document.getElementById("heroSub").textContent   = hit.hook + " Kein Akkord, freitags bis 12:50 Uhr Feierabend. Bewirb dich in unter 60 Sekunden – ohne Lebenslauf.";
     deeplinked = setStelle(hit.key);
   })();
 
