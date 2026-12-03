@@ -1,26 +1,18 @@
 /* =====================================================================
-   CREATIVE-GENERATOR · Gebhardt Maschinenbau GmbH
+   FACEBOOK-SEITE & SOCIAL-VORSCHAU · Gebhardt Maschinenbau GmbH
    ---------------------------------------------------------------------
-   Rendert alle Meta-Ads-Creatives, die Facebook-Seitenbilder und das
-   Social-Vorschaubild der Karriereseite aus einer Config – im CI der
-   Seite (Cyan #00aeef, Hellblau #a9dff7, Blaugrau; Schriften Exo 2 und
-   Archivo aus ../fonts).
+   Rendert Facebook-Profilbild, Facebook-Titelbild und das Social-
+   Vorschaubild der Karriereseite im CI der Seite (Cyan #00aeef,
+   Hellblau #a9dff7, Blaugrau; Schriften Exo 2 und Archivo aus ../fonts).
 
      node creatives/build.mjs
+
+   Die Meta-Ads (Kompass-Stil, ohne Logo) kommen aus creatives/ads.mjs.
 
    Fotos:  creatives/fotos/  (hochaufgelöste Quellbilder)
    Logo:   bilder/gebhardt-logo-original.jpg – das Original, unverändert
            (kein Nachzeichnen, kein Umfärben, keine Verzerrung; es sitzt
            immer auf einer weißen Fläche, so wie es geliefert wurde).
-
-   Motive
-     A  "Benefits"      Arbeitsfoto + große Benefit-Kacheln
-     B  "Kein Akkord"   Porträt + klare Ansage zum Arbeitsumfeld
-     C  "Freitag 12:50" Feierabend-Foto, beide Stellen zusammen
-   Formate
-     4x5   1080 x 1350  (Feed)
-     9x16  1080 x 1920  (Stories/Reels – oben 270 px und unten 380 px
-                         bleiben frei von wichtigen Inhalten)
    ===================================================================== */
 
 import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
@@ -47,40 +39,13 @@ const FONTS = `
 const LOGO = '../bilder/gebhardt-logo-original.jpg';
 const foto = n => `fotos/${n}.jpg`;
 
-/* ---------- Stellen ---------- */
-const STELLEN = {
-  dreher: {
-    beruf:'Dreher', zusatz:'Zerspanungsmechaniker · konventionelles Drehen',
-    arbeitsfoto:foto('dreher-hero'),      arbeitsPos:'82% 30%',
-    portrait:foto('dreher-portrait'),     portraitPos:'72% 34%', portraitPos9:'72% 60%',
-    sticker4:'left:300px;top:40px', sticker9:'left:300px;top:270px',
-    kurz:'Als Dreher (m/w/d) an deinem eigenen Arbeitsplatz – lange Wellen genauso wie Kleinteile.'
-  },
-  rundschleifer: {
-    beruf:'Rundschleifer', zusatz:'Walzen & Wellen zwischen Spitzen schleifen',
-    arbeitsfoto:foto('rundschleifer-hero'), arbeitsPos:'78% 30%',
-    portrait:foto('rundschleifer-portrait'), portraitPos:'30% 34%', portraitPos9:'30% 60%',
-    sticker4:'left:300px;top:40px', sticker9:'left:56px;top:420px',
-    kurz:'Als Rundschleifer (m/w/d) an deinem eigenen Arbeitsplatz – Walzen, Wellen, Lagersitze.'
-  }
-};
-
 /* ---------- Bausteine ---------- */
 const ICON = {
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
   arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
 };
 const logoPlate = (cls='') => `<div class="logo ${cls}"><img src="${LOGO}" alt=""></div>`;
-const sticker = () => `<div class="sticker"><div><b>Kein<br>Akkord</b><span>fester Stundenlohn</span></div></div>`;
-const cta = (txt='Jetzt in 60 Sek. bewerben', sub='Ohne Lebenslauf') =>
-  `<div class="cta"><span>${txt}</span><em>${sub}</em><i>${ICON.arrow}</i></div>`;
 const chips = list => `<div class="chips">${list.map(t => `<span>${ICON.check}${t}</span>`).join('')}</div>`;
-const tiles = () => `<div class="tiles">
-  <div class="tile"><b>12:50</b><span>Uhr freitags<br>Feierabend</span></div>
-  <div class="tile"><b>30</b><span>Tage<br>Urlaub</span></div>
-  <div class="tile"><b>+50&nbsp;%</b><span>Urlaubsgeld-<br>Zuschlag</span></div>
-</div>`;
-const plusLine = () => `<div class="plus"><span>Kein Akkord</span><span>Weihnachtsgeld</span><span>Arbeitskleidung gestellt</span></div>`;
 
 /* ---------- Gemeinsames CSS ---------- */
 const BASE = (W, H) => `${FONTS}
@@ -123,102 +88,6 @@ h1 em,h2 em{font-style:normal;color:${CI.brand}}
 .badge::before{content:"";width:12px;height:12px;border-radius:50%;background:${CI.brand};box-shadow:0 0 0 6px rgba(0,174,239,.3)}
 .bar{position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,${CI.brand} 0 64%,transparent 64%),repeating-linear-gradient(45deg,${CI.brand} 0 5px,transparent 5px 12px)}
 `;
-
-/* ---------- Motiv A: Benefits ---------- */
-function motivA(s, fmt){
-  const story = fmt === '9x16';
-  const W = 1080, H = story ? 1920 : 1350;
-  const photoH = story ? 990 : 760;
-  const blockTop = story ? 828 : 642;
-  return { W, H, html:`<style>${BASE(W,H)}
-    .photo{height:${photoH}px;background-image:url('${s.arbeitsfoto}');background-position:${s.arbeitsPos}}
-    .shade{background:linear-gradient(180deg,rgba(21,34,45,.35) 0,rgba(21,34,45,0) ${story?20:18}%,rgba(21,34,45,0) ${story?34:34}%,rgba(21,34,45,.88) ${story?47:53}%,${CI.ink} ${story?52:58}%)}
-    .logo{left:56px;top:${story?286:56}px}
-    .sticker{${story ? s.sticker9 : s.sticker4}}
-    .block{top:${blockTop}px}
-    h1{font-size:${story?108:100}px;margin-top:16px}
-    .sub{font-size:28px;margin-top:14px}
-    .tiles{margin-top:${story?34:28}px}
-    .plus{margin-top:${story?26:22}px}
-    .cta{margin-top:${story?34:28}px}
-  </style>
-  <div class="c">
-    <div class="photo"></div><div class="shade"></div>
-    ${logoPlate()}${sticker()}
-    <div class="block">
-      <div class="eyebrow">Wir stellen ein · Egelsbach</div>
-      <h1>${s.beruf}<br><em>(m/w/d)</em> gesucht</h1>
-      <div class="sub">${s.zusatz}</div>
-      ${tiles()}
-      ${plusLine()}
-      ${cta()}
-    </div>
-    ${story ? '' : '<div class="bar"></div>'}
-  </div>`};
-}
-
-/* ---------- Motiv B: Kein Akkord ---------- */
-function motivB(s, fmt){
-  const story = fmt === '9x16';
-  const W = 1080, H = story ? 1920 : 1350;
-  const blockTop = story ? 872 : 640;
-  return { W, H, html:`<style>${BASE(W,H)}
-    .photo{bottom:0;background-image:url('${s.portrait}');background-position:${story ? s.portraitPos9 : s.portraitPos};${story ? 'background-size:auto 2150px;' : ''}}
-    .shade{background:linear-gradient(180deg,rgba(21,34,45,.4) 0,rgba(21,34,45,0) 16%,rgba(21,34,45,0) ${story?36:34}%,rgba(21,34,45,.86) ${story?47:50}%,rgba(21,34,45,.96) ${story?54:58}%,${CI.ink} 100%)}
-    .logo{left:56px;top:${story?286:56}px}
-    .badge{right:56px;top:${story?300:72}px}
-    .block{top:${blockTop}px}
-    h2{font-size:${story?90:86}px;line-height:1.02}
-    .sub{font-size:29px;margin-top:20px;max-width:930px}
-    .chips{margin-top:${story?32:26}px}
-    .cta{margin-top:${story?34:28}px}
-  </style>
-  <div class="c">
-    <div class="photo"></div><div class="shade"></div>
-    ${logoPlate()}<div class="badge">Wir stellen ein</div>
-    <div class="block">
-      <h2>Kein Akkord.<br>Eigener Arbeitsplatz.<br><em>Fester Stundenlohn.</em></h2>
-      <div class="sub">${s.kurz}${story ? '' : ' Kleines Team in Egelsbach, der Chef ist täglich ansprechbar.'}</div>
-      ${chips(['Freitags 12:50 Feierabend','30 Tage Urlaub','Urlaubs- &amp; Weihnachtsgeld'])}
-      ${cta()}
-    </div>
-    ${story ? '' : '<div class="bar"></div>'}
-  </div>`};
-}
-
-/* ---------- Motiv C: Freitag 12:50 (beide Stellen) ---------- */
-function motivC(fmt){
-  const story = fmt === '9x16';
-  const W = 1080, H = story ? 1920 : 1350;
-  return { W, H, html:`<style>${BASE(W,H)}
-    .photo{top:${story?220:0}px;bottom:0;background-image:url('${foto('feierabend')}');background-position:50% ${story?'40%':'62%'};${story?'-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 180px);':''}}
-    .shade{background:linear-gradient(180deg,rgba(21,34,45,.82) 0,rgba(21,34,45,.55) ${story?28:27}%,rgba(21,34,45,0) ${story?40:40}%,rgba(21,34,45,0) ${story?53:58}%,rgba(21,34,45,.9) ${story?61:72}%,${CI.ink} ${story?68:80}%)}
-    .logo{right:56px;top:${story?286:56}px}
-    .logo img{height:62px}
-    .head{position:absolute;left:56px;top:${story?276:60}px;z-index:4}
-    .head .eyebrow{margin-bottom:18px}
-    h1{font-size:${story?100:96}px;line-height:1}
-    h1 .big{display:block;font-size:${story?146:136}px;color:${CI.brand};line-height:.98;margin-top:6px}
-    .block{bottom:${story?400:56}px}
-    h2{font-size:56px;line-height:1.04}
-    .chips{margin-top:24px}
-    .cta{margin-top:28px}
-  </style>
-  <div class="c">
-    <div class="photo"></div><div class="shade"></div>
-    ${logoPlate()}
-    <div class="head">
-      <div class="eyebrow">Bei Gebhardt</div>
-      <h1>Freitag,<br>12:50 Uhr:<span class="big">Wochenende.</span></h1>
-    </div>
-    <div class="block">
-      <h2>Dreher &amp; Rundschleifer<br><em>(m/w/d)</em> in Egelsbach gesucht</h2>
-      ${chips(['Kein Akkord','30 Tage Urlaub','Urlaubs- &amp; Weihnachtsgeld'])}
-      ${cta()}
-    </div>
-    ${story ? '' : '<div class="bar"></div>'}
-  </div>`};
-}
 
 /* ---------- Facebook: Profilbild 1080 x 1080 ----------
    Logo mittig, Original unverändert auf Weiß; Breite so gewählt, dass
@@ -290,19 +159,11 @@ function ogImage(){
 
 /* ---------- Auftrag ---------- */
 const JOBS = [];
-for (const fmt of ['4x5', '9x16']) {
-  for (const [key, s] of Object.entries(STELLEN)) {
-    JOBS.push([`meta-ads/${key}-benefits-${fmt}.png`,    motivA(s, fmt)]);
-    JOBS.push([`meta-ads/${key}-kein-akkord-${fmt}.png`, motivB(s, fmt)]);
-  }
-  JOBS.push([`meta-ads/beide-freitag-1250-${fmt}.png`, motivC(fmt)]);
-}
 JOBS.push(['facebook/facebook-profilbild-1080x1080.png', fbProfil()]);
 JOBS.push(['facebook/facebook-titelbild-1640x856.png',  fbTitel()]);
 JOBS.push(['../bilder/og-image.jpg',                     ogImage()]);
 
 const only = process.argv[2];   // optional: nur Dateien, die diesen Text enthalten
-mkdirSync(join(HERE, 'meta-ads'), { recursive:true });
 mkdirSync(join(HERE, 'facebook'), { recursive:true });
 
 const browser = await chromium.launch();

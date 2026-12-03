@@ -9,7 +9,7 @@ Ausgeschriebene Stellen: **Dreher / Zerspanungsmechaniker** und **Rundschleifer*
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt nötig)
 - `impressum.html`, `datenschutz.html`, `legal.css` – Rechtstexte (es gibt noch keine Firmenwebsite)
 - `bilder/` – Logo und Website-Fotos (siehe `bilder/BILDER-INFO.txt`)
-- `creatives/` – Meta-Ads, Facebook-Profil-/Titelbild, Quellfotos und das Render-Skript (siehe unten)
+- `creatives/` – Meta-Ads (Kompass-Stil), Facebook-Profil-/Titelbild, Quellfotos und Render-Skripte (siehe unten)
 - `fonts/` – selbst gehostete Schriften (Exo 2, Archivo; SIL Open Font License)
 - `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
 
@@ -178,26 +178,40 @@ Sobald echte Fotos da sind, einfach unter demselben Dateinamen ersetzen (Seite) 
 
 ## Creatives (Meta-Ads & Facebook)
 
-Gerendert aus HTML mit dem Original-Logo und den Seiten-Schriften:
+### Meta-Ads – Kompass-Stil, ohne Logo
+
+Farben, Formen und Schrift wie [der-fachkraefte-kompass.com](https://www.der-fachkraefte-kompass.com/)
+(dunkles Theme: Navy `#0B1220`, Karten `#121B2C` mit Linie `#26324A` und Akzentkante,
+Akzent `#7FA2F0`, Plus Jakarta Sans). **Kein Firmenlogo**, die Benefits stehen im Vordergrund.
 
 ```bash
-node creatives/build.mjs            # alles
-node creatives/build.mjs dreher     # nur Dateien, deren Name „dreher“ enthält
+node creatives/ads.mjs              # alle 12 Motive
+node creatives/ads.mjs freitag      # nur Dateien, deren Name „freitag“ enthält
 ```
 
-| Datei | Format | Motiv |
-|-------|--------|-------|
-| `creatives/meta-ads/dreher-benefits-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | Dreher + Benefit-Kacheln (12:50 Uhr, 30 Tage Urlaub, +50 % Urlaubsgeld) |
-| `creatives/meta-ads/dreher-kein-akkord-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | „Kein Akkord. Eigener Arbeitsplatz. Fester Stundenlohn.“ |
-| `creatives/meta-ads/rundschleifer-benefits-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | Rundschleifer + Benefit-Kacheln |
-| `creatives/meta-ads/rundschleifer-kein-akkord-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | „Kein Akkord …“ |
-| `creatives/meta-ads/beide-freitag-1250-4x5.png` / `-9x16.png` | 1080×1350 / 1080×1920 | Beide Stellen, „Freitags 12:50 Uhr Feierabend“ |
+Je Stelle (`dreher-…` → Anzeige auf `?stelle=dreher`, `rundschleifer-…` → `?stelle=rundschleifer`),
+jeweils `-4x5.png` (Feed, 1080×1350) und `-9x16.png` (Story/Reels, 1080×1920):
+
+| Datei | Motiv |
+|-------|-------|
+| `creatives/meta-ads/{stelle}-paket-…` | „Was du bei uns wirklich bekommst:“ – große Benefit-Karten 12:50 Uhr / 30 Tage / +50 % / Kein Akkord, dazu Weihnachtsgeld, Arbeitskleidung, eigener Arbeitsplatz |
+| `creatives/meta-ads/{stelle}-freitag-1250-…` | „Freitag, 12:50 Uhr: Wochenende.“ mit Push-Nachricht „Feierabend“ auf dem Foto |
+| `creatives/meta-ads/{stelle}-vergleich-…` | „Kennst du das?“ – Woanders oft vs. Bei uns (Akkord → fester Stundenlohn usw.) |
+
+Die 9:16-Varianten halten oben 270 px und unten 380 px frei (Meta-Story-/Reels-UI); das
+Skript prüft das bei jedem Rendern und meldet Überläufe.
+
+### Facebook-Seite & Vorschaubild – CI Gebhardt
+
+```bash
+node creatives/build.mjs
+```
+
+| Datei | Format | Inhalt |
+|-------|--------|--------|
 | `creatives/facebook/facebook-profilbild-1080x1080.png` | 1080×1080 | Original-Logo mittig, rund beschnitt-sicher |
 | `creatives/facebook/facebook-titelbild-1640x856.png` | 1640×856 | Inhalte im mittleren 1092×616-Bereich, unten rechts frei |
-
-Die 9:16-Varianten halten oben 270 px und unten 380 px frei (Meta-Story-/Reels-UI).
-Dreher-Motive → Anzeige auf `?stelle=dreher`, Rundschleifer-Motive → `?stelle=rundschleifer`,
-„beide“ → Seite ohne Parameter.
+| `bilder/og-image.jpg` | 1200×630 | Vorschaubild beim Teilen der Karriereseite |
 
 ## Noch zu prüfen
 
