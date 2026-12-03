@@ -164,6 +164,8 @@ Nachname „Testeintrag 2 … (bitte löschen)“. **Alle vier Testeinträge bit
 
 Es gab noch keine Firmenfotos – alle Fotos auf der Seite und in den Creatives sind
 **KI-generierte Platzhalter** (dokumentarischer Werkstatt-Look, keine echten Mitarbeiter).
+Motiv bewusst eine **kleine, lokale Werkstatt** (niedrige Decke, wenige Maschinen, keine
+Kollegen im Hintergrund) – Gebhardt ist ein kleiner Betrieb und soll nicht wie ein Konzern wirken.
 Sobald echte Fotos da sind, einfach unter demselben Dateinamen ersetzen (Seite) bzw. in
 `creatives/fotos/` tauschen und neu rendern (Creatives). Meta kann KI-Bilder kennzeichnen.
 

@@ -38,15 +38,15 @@ const foto = n => `fotos/${n}.jpg`;
 const STELLEN = {
   dreher: {
     titel:'Dreher', zeile:'Dreher (m/w/d)',
-    paketFoto:foto('dreher-hero'),          paketPos:'84% 6%',
-    freitagFoto:foto('dreher-portrait'),    freitagPos:'50% 30%',  freitagPos9:'50% 26%',
-    vergleichFoto:foto('team'),             vergleichPos:'50% 30%'
+    paketFoto:foto('dreher-hero'),          paketPos:'80% 8%',   paketPos9:'78% 0%',  chipPos:'left:24px;top:24px',
+    freitagFoto:foto('dreher-portrait'),    freitagPos:'50% 16%', freitagPos9:'50% 0%',
+    vergleichFoto:foto('team'),             vergleichPos:'62% 36%'
   },
   rundschleifer: {
     titel:'Rundschleifer', zeile:'Rundschleifer (m/w/d)',
-    paketFoto:foto('rundschleifer-hero'),     paketPos:'80% 0%',
-    freitagFoto:foto('rundschleifer-portrait'), freitagPos:'50% 36%', freitagPos9:'50% 30%',
-    vergleichFoto:foto('team'),               vergleichPos:'50% 30%'
+    paketFoto:foto('rundschleifer-hero'),     paketPos:'50% 6%',  paketPos9:'26% 0%', chipPos:'right:24px;top:24px',
+    freitagFoto:foto('rundschleifer-portrait'), freitagPos:'60% 0%', freitagPos9:'62% 0%',
+    vergleichFoto:foto('team'),               vergleichPos:'62% 36%'
   }
 };
 
@@ -67,7 +67,7 @@ const rings = (cx, cy, r0 = 260, n = 5, step = 150) =>
   `<svg class="rings" width="100%" height="100%">${Array.from({ length:n }, (_, i) =>
     `<circle cx="${cx}" cy="${cy}" r="${r0 + i * step}" fill="none" stroke="rgba(127,162,240,${(.16 - i * .022).toFixed(3)})" stroke-width="2"/>`).join('')}</svg>`;
 const pill = t => `<div class="pill"><i></i>${t}</div>`;
-const stelleChip = s => `<div class="chip"><i></i><div><small>Neue Stelle · Vollzeit</small><b>${s.zeile} · Egelsbach</b></div></div>`;
+const stelleChip = s => `<div class="chip"><i></i><div><small>Kleines Team · Vollzeit</small><b>${s.zeile} · Egelsbach</b></div></div>`;
 const cta = () => `<div class="cta-wrap">
   <div class="btn">Jetzt in 60 Sek. bewerben ${ICON.arrow}</div>
   <div class="checks"><span>${ICON.check}Ohne Lebenslauf</span><span>${ICON.check}Ohne Anschreiben</span></div>
@@ -111,11 +111,13 @@ h1 em{font-style:normal;color:${K.akz}}
 
 /* Story: Foto läuft oben randlos aus (dekorativ, darf unter die Story-Leiste),
    alle Inhalte liegen zwischen y 270 und y 1540. */
-const storyPhoto = (src, pos, h) => `<div class="sphoto" style="height:${h}px;background-image:url('${src}');background-position:${pos}"></div>`;
+const storyPhoto = (src, pos, h, top = 0) => `<div class="sphoto${top ? ' offset' : ''}" data-top="${top}" style="top:${top}px;height:${h}px;background-image:url('${src}');background-position:${pos}"></div>`;
 const STORY_CSS = `
 .sphoto{position:absolute;left:0;right:0;top:0;z-index:1;background-size:cover;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 100%)}
 .sphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.45) 0,rgba(11,18,32,0) 22%)}
 .spacer{position:relative;flex:1 1 auto}
+.sphoto.offset{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 110px,#000 60%,transparent 100%)}
+.sphoto.offset::after{display:none}
 `;
 
 /* ---------- Motiv 1: Paket ---------- */
@@ -131,7 +133,7 @@ function paket(s, fmt){
   return { W, H, html:`<style>${BASE(W,H)}${story ? STORY_CSS : ''}
     .col{top:${top}px;bottom:${bottom}px}
     .photo .img{background-image:url('${s.paketFoto}');background-position:${s.paketPos}}
-    .chip{left:24px;top:24px}
+    .photo .chip{${s.chipPos}}
     .spacer .chip{left:0;top:30px}
     h1{font-size:${story ? 92 : 86}px;margin-top:${story ? 0 : 44}px}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:${story ? 36 : 32}px}
@@ -148,7 +150,7 @@ function paket(s, fmt){
   </style>
   <div class="c">
     ${rings(980, story ? 1300 : 1050)}
-    ${story ? storyPhoto(s.paketFoto, s.paketPos, 900) : ''}
+    ${story ? storyPhoto(s.paketFoto, s.paketPos9, 900) : ''}
     <div class="col">
       ${story ? `<div class="spacer">${stelleChip(s)}</div>` : `<div class="photo"><div class="img"></div>${stelleChip(s)}</div>`}
       <h1>Was du bei uns<br><em>wirklich bekommst:</em></h1>
@@ -204,7 +206,7 @@ function freitag(s, fmt){
     <div class="col">
       ${story ? `<div class="spacer">${notif}</div>` : `<div class="photo"><div class="img"></div>${notif}</div>`}
       <h1>Freitag, 12:50 Uhr:<br><em>Wochenende.</em></h1>
-      <div class="sub">Als <b>${s.zeile}</b> in Egelsbach.<br>Und das ist noch nicht alles:</div>
+      <div class="sub">Als <b>${s.zeile}</b> im kleinen Team in Egelsbach.<br>Und das ist noch nicht alles:</div>
       <div class="row">
         ${mini('30', 'Tage', 'Urlaub')}
         ${mini('+50', '%', 'Urlaubsgeld-<br>Zuschlag')}
@@ -225,12 +227,12 @@ function vergleich(s, fmt){
     ['Freitags bis 16 Uhr',          'Freitags 12:50 Feierabend'],
     ['Urlaub auf Minimum',           '30 Tage + 50 % Urlaubsgeld'],
     ['Ständig andere Maschine',      'Dein eigener Arbeitsplatz'],
-    ['Chef kennt dich kaum',         'Chef täglich ansprechbar']
+    ['Du bist nur eine Nummer',      'Kleines Team, Chef täglich da']
   ];
   return { W, H, html:`<style>${BASE(W,H)}${story ? STORY_CSS : ''}
     .col{top:${top}px;bottom:${bottom}px}
     .photo{flex:${story ? '1 1 auto' : '0 0 230px'};min-height:0}
-    .photo .img{background-image:url('${s.vergleichFoto}');background-position:${s.vergleichPos}}
+    .photo .img{background-image:url('${s.vergleichFoto}');background-position:${s.vergleichPos};background-size:150% auto}
     .pill{margin-top:${story ? 0 : 40}px}
     h1{font-size:${story ? 84 : 76}px;margin-top:22px;line-height:1.04}
     .tab{margin-top:${story ? 34 : 28}px;background:${K.fl};border:2px solid ${K.line};border-radius:24px;overflow:hidden;position:relative}
@@ -249,7 +251,7 @@ function vergleich(s, fmt){
   </style>
   <div class="c">
     ${rings(1000, story ? 1250 : 1050)}
-    ${story ? storyPhoto(s.vergleichFoto, '50% 0%', 700).replace('class="sphoto"', 'class="sphoto" data-size="auto 980px"') : ''}
+    ${story ? storyPhoto(s.vergleichFoto, '50% 0%', 500, 150) : ''}
     <div class="col">
       ${story ? `<div class="spacer"></div>` : `<div class="photo"><div class="img"></div></div>`}
       ${pill('Kennst du das?')}
@@ -286,7 +288,7 @@ document.fonts.ready.then(() => {
   });
   const sp = document.querySelector('.spacer'), ph = document.querySelector('.sphoto');
   if (sp && ph) {
-    ph.style.height = Math.round(sp.getBoundingClientRect().bottom + 40) + 'px';
+    ph.style.height = Math.round(sp.getBoundingClientRect().bottom + 40 - (+ph.dataset.top || 0)) + 'px';
     if (ph.dataset.size) ph.style.backgroundSize = ph.dataset.size;
   }
   document.body.dataset.ready = '1';
