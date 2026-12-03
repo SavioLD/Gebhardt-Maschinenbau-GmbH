@@ -1,8 +1,13 @@
 # Gebhardt Maschinenbau – Karriereseite
 
 Recruiting-Landingpage der **Gebhardt Maschinenbau GmbH**, Egelsbach.
-Ausgeschriebene Stellen: **Dreher / Zerspanungsmechaniker** und **Rundschleifer**
-(m/w/d) – und ausschließlich diese beiden. Aufbau 1:1 nach der ALWA-Karriereseite.
+Ausgeschriebene Stellen: **Dreher konventionell**, **CNC-Dreher / Zerspanungsmechaniker** und
+**Rundschleifer** (m/w/d) – und ausschließlich diese drei. Aufbau 1:1 nach der ALWA-Karriereseite.
+
+Das Briefing nannte „Dreher/Zerspanungsmechaniker“ als eine Stelle; auf Wunsch sind daraus zwei
+geworden: **Dreher konventionell** (Briefing-Anforderungen: konventionelle Drehmaschinen,
+Lünetten, Mikrometer, optional Zyklenprogrammierung) und **CNC-Dreher / Zerspanungsmechaniker**
+(Anforderungen stellentypisch ergänzt, siehe unten – bitte mit dem Kunden abstimmen).
 
 ## Inhalt
 
@@ -40,7 +45,7 @@ Schriften liegen lokal in `fonts/` – es wird **keine** Verbindung zu Google Fo
 
 ## Stellen pflegen
 
-Beide Stellen stehen in **einer** Config (`var JOBS` im `<script>` am Seitenende). Sie speist:
+Alle Stellen stehen in **einer** Config (`var JOBS` im `<script>` am Seitenende). Sie speist:
 Stellenkarten, Stellenauswahl im Formular, **die Screening-Fragen**, Hero-Text bei `?stelle=…`,
 FAQ „Voraussetzungen“ und die JobPosting-Structured-Data.
 
@@ -52,7 +57,8 @@ aber kein Muss“** aus den optionalen – die Anzeige verlangt also exakt das, 
 Die Seite textet dann den Hero auf die Stelle, wählt sie vor und **überspringt den
 Auswahl-Schritt** (aus 7 Schritten werden 6):
 
-- `…/?stelle=dreher` (auch `zerspanungsmechaniker`, `zerspaner`)
+- `…/?stelle=dreher` (auch `konventionell`)
+- `…/?stelle=cnc-dreher` (auch `cnc`, `zerspanungsmechaniker`, `zerspaner`)
 - `…/?stelle=rundschleifer` (auch `schleifer`)
 
 ## Vorfilterung (Screening)
@@ -61,7 +67,7 @@ Je Stelle **5 Fragen, eine pro Schritt**, davor die Stellenauswahl (entfällt be
 danach die Kontaktdaten. Kein Lebenslauf-Upload, keine Dateianhänge. Nur berufsbezogene
 Fragen (AGG).
 
-**Dreher / Zerspanungsmechaniker**
+**Dreher konventionell**
 
 | # | Frage | Kategorie | Erfüllt bei |
 |---|-------|-----------|-------------|
@@ -70,6 +76,16 @@ Fragen (AGG).
 | 3 | Messen mit Mikrometer | **Pflicht** | sicher oder schon öfter |
 | 4 | Selbstständiges Arbeiten an der Maschine | **Pflicht** | komplett selbstständig oder fragt nur bei ganz Neuem nach |
 | 5 | Zyklenprogrammierung | optional | gute Kenntnisse oder Grundkenntnisse |
+
+**CNC-Dreher / Zerspanungsmechaniker** (im Briefing ohne eigene Anforderungen – stellentypisch ergänzt)
+
+| # | Frage | Kategorie | Erfüllt bei |
+|---|-------|-----------|-------------|
+| 1 | Berufserfahrung an CNC-Drehmaschinen (nach der Ausbildung) | **Pflicht** | mehrere Jahre oder 1–2 Jahre – *nicht*: nur Ausbildung, keine CNC-Erfahrung |
+| 2 | Programmieren und Einrichten der Maschine | **Pflicht** | programmiert & richtet ein oder passt Programme an & richtet ein – *nicht*: nur bedienen |
+| 3 | Messen mit Mikrometer | **Pflicht** | sicher oder schon öfter |
+| 4 | Selbstständiges Arbeiten an der Maschine | **Pflicht** | komplett selbstständig oder fragt nur bei ganz Neuem nach |
+| 5 | Erfahrung an konventionellen Drehmaschinen | optional | regelmäßig oder ab und zu |
 
 **Rundschleifer**
 
@@ -83,8 +99,8 @@ Fragen (AGG).
 
 Kundenvorgaben aus dem Briefing zum Arbeitsalltag: **Berufserfahrung ist Pflicht** (reine
 Ausbildung reicht nicht) und **selbstständiges Arbeiten ist Pflicht** – die Frage dazu ist für
-beide Stellen identisch (`FRAGE_SELBSTSTAENDIG`). Beim Dreher ist „nur CNC“ ein K.-o., weil die
-Stelle ausdrücklich konventionelles Drehen ist – soll das durchgehen, an der Option `ok:1` setzen.
+alle Stellen identisch (`FRAGE_SELBSTSTAENDIG`). Beim Dreher konventionell ist „nur CNC“ ein K.-o.,
+weil die Stelle ausdrücklich konventionelles Drehen ist – dafür gibt es die eigene CNC-Stelle.
 
 **Logik**
 
@@ -117,10 +133,14 @@ Jede Stelle hat ihre eigene Kachel (URL beim jeweiligen `JOBS`-Eintrag unter `we
 
 | Stelle | `tableID` |
 |--------|-----------|
-| Dreher / Zerspanungsmechaniker (m/w/d) | `6b06be35515fe859a526203b` |
+| Dreher konventionell (m/w/d) | `6b06be35515fe859a526203b` |
+| CNC-Dreher / Zerspanungsmechaniker (m/w/d) | **vorübergehend** dieselbe Kachel wie Dreher – Feld `stelle` unterscheidet |
 | Rundschleifer (m/w/d) | `6b06be480d3b4be96c6387cc` |
 
-Beide gehören zu `customerID 6b06be1dbf4b78e6870d3a0c`. Gesendet wird **nur** bei vollständiger,
+**Offen:** Für den CNC-Dreher eine eigene Kachel anlegen und deren Webhook-URL beim
+`JOBS`-Eintrag `cnc-dreher` unter `webhook` eintragen.
+
+Beide Kacheln gehören zu `customerID 6b06be1dbf4b78e6870d3a0c`. Gesendet wird **nur** bei vollständiger,
 qualifizierter Bewerbung. Payload – **jedes Feld genau einmal**, Vor- und Nachname getrennt,
 **kein** kombiniertes `name`/`fullname`/`vollstaendiger_name`:
 
@@ -130,7 +150,7 @@ qualifizierter Bewerbung. Payload – **jedes Feld genau einmal**, Vor- und Nach
   "nachname": "Mustermann",
   "telefon": "0151 23456789",
   "email": "max@beispiel.de",
-  "stelle": "Dreher / Zerspanungsmechaniker (m/w/d)",
+  "stelle": "Dreher konventionell (m/w/d)",
   "erfahrung_drehen": "Mehrjährige Berufserfahrung im konventionellen Drehen",
   "luenetten": "Arbeitet regelmäßig mit Lünetten, auch bei langen Teilen",
   "messen_mikrometer": "Misst sicher mit dem Mikrometer (Alltag)",
@@ -146,6 +166,12 @@ qualifizierter Bewerbung. Payload – **jedes Feld genau einmal**, Vor- und Nach
 
 Rundschleifer statt der Dreher-Fragefelder: `erfahrung_rundschleifen`,
 `messen_mikrometer_rachenlehre`, `selbststaendig_arbeiten`, `wellen_richten`, `nachzentrieren`.
+CNC-Dreher: `erfahrung_cnc_drehen`, `programmieren_einrichten`, `messen_mikrometer`,
+`selbststaendig_arbeiten`, `erfahrung_konventionell`.
+
+Die CNC-Stelle wurde **ohne echten Testeintrag** geprüft (Anfrage im Browser abgefangen, damit kein
+Test-Lead in der Dreher-Kachel landet): 5 Fragen, K.-o. bei „nur bedienen“, optionale Frage wird
+als „nicht erfüllt“ übertragen, Kartenhöhe auf allen Viewports konstant.
 
 Die Kachel stellt kein abrufbares Feldschema bereit; die Feldnamen folgen der Konvention der
 bestehenden Anbindungen derselben Agentur (`vorname`, `nachname`, `telefon`, `email` als
@@ -175,8 +201,9 @@ Sobald echte Fotos da sind, einfach unter demselben Dateinamen ersetzen (Seite) 
 |-------|------------|
 | `bilder/hero.jpg` / `hero-m.jpg` | Hero ohne Deeplink (Desktop / Handy) |
 | `bilder/hero-dreher.jpg` / `-m.jpg` | Hero bei `?stelle=dreher` |
+| `bilder/hero-cnc-dreher.jpg` / `-m.jpg` | Hero bei `?stelle=cnc-dreher` |
 | `bilder/hero-rundschleifer.jpg` / `-m.jpg` | Hero bei `?stelle=rundschleifer` |
-| `bilder/stelle-dreher.jpg`, `stelle-rundschleifer.jpg` | Foto oben in der Stellenkarte |
+| `bilder/stelle-dreher.jpg`, `stelle-cnc-dreher.jpg`, `stelle-rundschleifer.jpg` | Foto oben in der Stellenkarte |
 | `bilder/team.jpg`, `kleinteile.jpg` | Abschnitt „Arbeitsalltag“ |
 | `bilder/og-image.jpg` | Vorschaubild beim Teilen (1200 × 630) |
 
@@ -187,20 +214,22 @@ Sobald echte Fotos da sind, einfach unter demselben Dateinamen ersetzen (Seite) 
 Farben, Formen und Schrift wie [der-fachkraefte-kompass.com](https://www.der-fachkraefte-kompass.com/)
 (dunkles Theme: Navy `#0B1220`, Karten `#121B2C` mit Linie `#26324A` und Akzentkante,
 Akzent `#7FA2F0`, Plus Jakarta Sans). **Kein Firmenlogo**, die Benefits stehen im Vordergrund.
+Oben in jeder Anzeige steht groß der **Beruf** („Wir suchen“ + z. B. „CNC-Dreher (m/w/d)“ +
+Kurzbeschreibung), damit sofort klar ist, welche Stelle gemeint ist.
 
 ```bash
-node creatives/ads.mjs              # alle 18 Motive
+node creatives/ads.mjs              # alle 27 Motive
 node creatives/ads.mjs freitag      # nur Dateien, deren Name „freitag“ enthält
 ```
 
-Je Stelle (`dreher-…` → Anzeige auf `?stelle=dreher`, `rundschleifer-…` → `?stelle=rundschleifer`),
+Je Stelle (`dreher-…` → `?stelle=dreher`, `cnc-dreher-…` → `?stelle=cnc-dreher`, `rundschleifer-…` → `?stelle=rundschleifer`),
 jeweils `-4x5.png` (Feed, 1080×1350), `-9x16.png` (Story/Reels, 1080×1920) und `-quer.png`
 (Querformat 1,91:1, 1800×942 – Feed-Querformat, rechte Spalte, Marketplace, Audience Network):
 
 | Datei | Motiv |
 |-------|-------|
 | `creatives/meta-ads/{stelle}-paket-…` | „Was du bei uns wirklich bekommst:“ – große Benefit-Karten 12:50 Uhr / 30 Tage / +50 % / Kein Akkord, dazu Weihnachtsgeld, Arbeitskleidung, eigener Arbeitsplatz |
-| `creatives/meta-ads/{stelle}-freitag-1250-…` | „Freitag, 12:50 Uhr: Wochenende.“ mit Push-Nachricht „Feierabend“ auf dem Foto (Dreher: Kollege geht von hinten durchs offene Tor, Rundschleifer: Werkstatt-Uhr auf 12:50) |
+| `creatives/meta-ads/{stelle}-freitag-1250-…` | „Freitag, 12:50 Uhr: Wochenende.“ mit Push-Nachricht „Feierabend“ auf dem Foto (Dreher: Kollege geht von hinten durchs offene Tor, CNC-Dreher und Rundschleifer: Werkstatt-Uhr auf 12:50) |
 | `creatives/meta-ads/{stelle}-vergleich-…` | „Kennst du das?“ – Woanders oft vs. Bei uns (Akkord → fester Stundenlohn usw.) |
 
 Die 9:16-Varianten halten oben 270 px und unten 380 px frei (Meta-Story-/Reels-UI); das
@@ -227,3 +256,5 @@ node creatives/build.mjs
 - Analytics-Snippet am Seitenende wie auf der Referenzseite (`data-website-id="gebhardt_maschinenbau_gmbh"`).
 - Es gibt keine E-Mail-Adresse – Kontakt läuft über die Telefonnummer.
 - **Fotos** sind KI-Platzhalter – durch echte Fotos aus dem Betrieb ersetzen, sobald vorhanden.
+- **CNC-Dreher:** Aufgaben und Anforderungen sind stellentypisch ergänzt (u. a. Programmieren &
+  Einrichten als Pflicht) – mit dem Kunden abstimmen; eigene Lead-Table-Kachel fehlt noch.

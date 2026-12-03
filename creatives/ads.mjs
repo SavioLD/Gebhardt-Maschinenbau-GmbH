@@ -5,7 +5,7 @@
    Navy #0B1220, Flächen #121B2C / #1A2438, Linien #26324A,
    Akzent #7FA2F0 / #9DB8F5, Text #E8ECF2 / #A3AEBF, Plus Jakarta Sans.
 
-     node creatives/ads.mjs              # alle 18 Motive
+     node creatives/ads.mjs              # alle 27 Motive
      node creatives/ads.mjs freitag      # nur Dateien mit „freitag“ im Namen
 
    Motive (je Stelle)
@@ -39,14 +39,20 @@ const foto = n => `fotos/${n}.jpg`;
 /* ---------- Stellen ---------- */
 const STELLEN = {
   dreher: {
-    titel:'Dreher', zeile:'Dreher (m/w/d)',
-    paketFoto:foto('dreher-hero'),        paketPos:'55% 50%',  paketPos9:'60% 0%',  paketPosQ:'85% 50%', chipPos:'left:24px;top:24px', chipPosQ:'left:18px;top:18px',
+    titel:'Dreher', beruf:'Dreher', zusatz:'An konventionellen Drehmaschinen · Egelsbach',
+    paketFoto:foto('dreher-hero'),        paketPos:'55% 50%',  paketPos9:'60% 0%',  paketPosQ:'85% 50%', headQ:'left:18px;top:18px',
     freitagFoto:foto('feierabend-tor'),   freitagPos:'50% 62%', freitagPos9:'50% 55%', freitagPosQ:'50% 50%',
     vergleichFoto:foto('team'),           vergleichPos:'50% 12%', vergleichPos9:'50% 20%', vergleichPosQ:'52% 50%'
   },
+  'cnc-dreher': {
+    titel:'CNC-Dreher', beruf:'CNC-Dreher', zusatz:'Zerspanungsmechaniker · CNC-Drehen · Egelsbach',
+    paketFoto:foto('cnc-hero'),           paketPos:'60% 45%',  paketPos9:'62% 0%',  paketPosQ:'62% 50%', headQ:'left:18px;top:18px',
+    freitagFoto:foto('feierabend-uhr'),   freitagPos:'50% 24%', freitagPos9:'50% 10%', freitagPosQ:'50% 30%',
+    vergleichFoto:foto('team'),           vergleichPos:'50% 12%', vergleichPos9:'50% 20%', vergleichPosQ:'52% 50%'
+  },
   rundschleifer: {
-    titel:'Rundschleifer', zeile:'Rundschleifer (m/w/d)',
-    paketFoto:foto('rundschleifer-hero'), paketPos:'50% 30%',  paketPos9:'55% 0%',  paketPosQ:'50% 50%', chipPos:'right:24px;top:24px', chipPosQ:'left:18px;bottom:18px',
+    titel:'Rundschleifer', beruf:'Rundschleifer', zusatz:'Walzen &amp; Wellen zwischen Spitzen · Egelsbach',
+    paketFoto:foto('rundschleifer-hero'), paketPos:'50% 30%',  paketPos9:'55% 0%',  paketPosQ:'50% 50%', headQ:'left:18px;bottom:18px',
     freitagFoto:foto('feierabend-uhr'),   freitagPos:'50% 24%', freitagPos9:'50% 10%', freitagPosQ:'50% 30%',
     vergleichFoto:foto('team'),           vergleichPos:'50% 12%', vergleichPos9:'50% 20%', vergleichPosQ:'52% 50%'
   }
@@ -69,7 +75,9 @@ const rings = (cx, cy, r0 = 260, n = 5, step = 150) =>
   `<svg class="rings" width="100%" height="100%">${Array.from({ length:n }, (_, i) =>
     `<circle cx="${cx}" cy="${cy}" r="${r0 + i * step}" fill="none" stroke="rgba(127,162,240,${(.16 - i * .022).toFixed(3)})" stroke-width="2"/>`).join('')}</svg>`;
 const pill = t => `<div class="pill"><i></i>${t}</div>`;
-const stelleChip = s => `<div class="chip"><i></i><div><small>Kleines Team · Vollzeit</small><b>${s.zeile} · Egelsbach</b></div></div>`;
+/* Berufs-Kopf: macht auf einen Blick klar, welcher Beruf gesucht wird */
+const jobHead = (s, cls = '') => `<div class="jobhead ${cls}"><small><i></i>Wir suchen · Vollzeit · Kleines Team</small>
+  <b class="fit">${s.beruf}<em> (m/w/d)</em></b><span>${s.zusatz}</span></div>`;
 const cta = () => `<div class="cta-wrap">
   <div class="btn">Jetzt in 60 Sek. bewerben ${ICON.arrow}</div>
   <div class="checks"><span>${ICON.check}Ohne Lebenslauf</span><span>${ICON.check}Ohne Anschreiben</span></div>
@@ -109,6 +117,15 @@ h1 em{font-style:normal;color:${K.akz}}
 .checks span{display:inline-flex;align-items:center;gap:10px}
 .checks svg{width:26px;height:26px;padding:4px;border-radius:50%;background:${K.akzHell};color:${K.akz};stroke-width:3.4}
 .fit{white-space:nowrap}
+.jobhead{position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;background:rgba(11,18,32,.9);border:2px solid ${K.line};border-radius:22px;padding:16px 26px 17px 34px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.jobhead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:${K.akz}}
+.jobhead small{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${K.akzText}}
+.jobhead small i{width:11px;height:11px;border-radius:50%;background:${K.gruen};box-shadow:0 0 0 5px rgba(91,214,154,.2);flex:none}
+.jobhead b{display:block;font-size:58px;font-weight:800;letter-spacing:-.035em;line-height:1.04;color:#fff}
+.jobhead b em{font-style:normal;color:${K.akz}}
+.jobhead span{font-size:23px;font-weight:600;color:${K.text2};white-space:nowrap}
+.photo.under{margin-top:24px}
+.col > :not(.photo):not(.spacer){flex-shrink:0}
 `;
 
 /* Story: Foto läuft oben randlos aus (dekorativ, darf unter die Story-Leiste),
@@ -117,7 +134,8 @@ const storyPhoto = (src, pos, h, top = 0) => `<div class="sphoto${top ? ' offset
 const STORY_CSS = `
 .sphoto{position:absolute;left:0;right:0;top:0;z-index:1;background-size:cover;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 100%)}
 .sphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.45) 0,rgba(11,18,32,0) 22%)}
-.spacer{position:relative;flex:1 1 auto}
+.spacer{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding-bottom:34px}
+.spacer .notif{position:relative !important;left:0 !important;bottom:auto !important}
 .sphoto.offset{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 110px,#000 60%,transparent 100%)}
 .sphoto.offset::after{display:none}
 `;
@@ -135,11 +153,10 @@ function paket(s, fmt){
   return { W, H, html:`<style>${BASE(W,H)}${story ? STORY_CSS : ''}
     .col{top:${top}px;bottom:${bottom}px}
     .photo .img{background-image:url('${s.paketFoto}');background-position:${s.paketPos}}
-    .photo .chip{${s.chipPos}}
-    .spacer .chip{left:0;top:30px}
-    h1{font-size:${story ? 92 : 86}px;margin-top:${story ? 0 : 44}px}
+    h1{font-size:${story ? 88 : 68}px;margin-top:${story ? 0 : 34}px}
+    .photo{min-height:${story ? 200 : 160}px}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:${story ? 36 : 32}px}
-    .card.big{padding:26px 26px 26px 34px;min-height:${story ? 196 : 178}px}
+    .card.big{padding:${story ? 26 : 18}px 26px ${story ? 26 : 18}px 34px;min-height:${story ? 190 : 150}px}
     .card.big .ico{position:absolute;right:22px;top:22px;width:58px;height:58px}
     .val{font-size:${story ? 84 : 78}px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff;max-width:100%;padding-right:62px}
     .val small{font-size:.5em;font-weight:800;letter-spacing:-.01em;color:${K.akz};margin-left:10px}
@@ -154,7 +171,7 @@ function paket(s, fmt){
     ${rings(980, story ? 1300 : 1050)}
     ${story ? storyPhoto(s.paketFoto, s.paketPos9, 900) : ''}
     <div class="col">
-      ${story ? `<div class="spacer">${stelleChip(s)}</div>` : `<div class="photo"><div class="img"></div>${stelleChip(s)}</div>`}
+      ${story ? `<div class="spacer">${jobHead(s)}</div>` : `${jobHead(s)}<div class="photo under"><div class="img"></div></div>`}
       <h1>Was du bei uns<br><em>wirklich bekommst:</em></h1>
       <div class="grid">
         ${card('clock', '12:50', 'Uhr', 'Freitags Feierabend –<br>jede Woche')}
@@ -193,7 +210,7 @@ function freitag(s, fmt){
     .nh b{font-size:31px;font-weight:800;color:#0F1B2D;letter-spacing:-.015em}
     .nh span{font-size:20px;font-weight:600;color:#8A94A6}
     .nt p{margin-top:4px;font-size:25px;font-weight:600;color:#4A5568}
-    h1{font-size:${story ? 106 : 100}px;margin-top:${story ? 0 : 76}px;line-height:1}
+    h1{font-size:${story ? 100 : 88}px;margin-top:${story ? 0 : 64}px;line-height:1}
     .sub{margin-top:22px}
     .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:30px}
     .card.mini{padding:22px 18px 20px 28px}
@@ -206,9 +223,9 @@ function freitag(s, fmt){
     ${rings(1000, story ? 1250 : 980)}
     ${story ? storyPhoto(s.freitagFoto, s.freitagPos9, 980) : ''}
     <div class="col">
-      ${story ? `<div class="spacer">${notif}</div>` : `<div class="photo"><div class="img"></div>${notif}</div>`}
+      ${story ? `<div class="spacer">${jobHead(s)}${notif}</div>` : `${jobHead(s)}<div class="photo under"><div class="img"></div>${notif}</div>`}
       <h1>Freitag, 12:50 Uhr:<br><em>Wochenende.</em></h1>
-      <div class="sub">Als <b>${s.zeile}</b> im kleinen Team in Egelsbach.<br>Und das ist noch nicht alles:</div>
+      <div class="sub">Jede Woche – im kleinen Team in Egelsbach.<br>Und das ist noch nicht alles:</div>
       <div class="row">
         ${mini('30', 'Tage', 'Urlaub')}
         ${mini('+50', '%', 'Urlaubsgeld-<br>Zuschlag')}
@@ -233,15 +250,15 @@ function vergleich(s, fmt){
   ];
   return { W, H, html:`<style>${BASE(W,H)}${story ? STORY_CSS : ''}
     .col{top:${top}px;bottom:${bottom}px}
-    .photo{flex:${story ? '1 1 auto' : '0 0 230px'};min-height:0}
+    .photo{flex:${story ? '1 1 auto' : '0 0 160px'};min-height:0}
     .photo .img{background-image:url('${s.vergleichFoto}');background-position:${s.vergleichPos}}
-    .pill{margin-top:${story ? 0 : 40}px}
-    h1{font-size:${story ? 84 : 76}px;margin-top:22px;line-height:1.04}
+    .pill{margin-top:${story ? 0 : 26}px}
+    h1{font-size:${story ? 80 : 62}px;margin-top:${story ? 22 : 14}px;line-height:1.04}
     .tab{margin-top:${story ? 34 : 28}px;background:${K.fl};border:2px solid ${K.line};border-radius:24px;overflow:hidden;position:relative}
     .tab::after{content:"";position:absolute;top:0;bottom:0;right:0;width:56%;background:${K.akzHell};z-index:0}
     .tr{position:relative;z-index:1;display:grid;grid-template-columns:44% 56%;border-top:2px solid ${K.line}}
     .tr.h{border-top:0}
-    .tr > div{display:flex;align-items:center;gap:14px;padding:${story ? 22 : 19}px 22px}
+    .tr > div{display:flex;align-items:center;gap:14px;padding:${story ? 22 : 15}px 22px}
     .tr.h > div{padding:18px 22px;font-size:19px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
     .tr.h .l{color:${K.text2}}
     .tr.h .r{color:${K.akzText}}
@@ -253,9 +270,9 @@ function vergleich(s, fmt){
   </style>
   <div class="c">
     ${rings(1000, story ? 1250 : 1050)}
-    ${story ? storyPhoto(s.vergleichFoto, s.vergleichPos9, 500, 150) : ''}
+    ${story ? storyPhoto(s.vergleichFoto, s.vergleichPos9, 500, 0) : ''}
     <div class="col">
-      ${story ? `<div class="spacer"></div>` : `<div class="photo"><div class="img"></div></div>`}
+      ${story ? `<div class="spacer">${jobHead(s)}</div>` : `${jobHead(s)}<div class="photo under"><div class="img"></div></div>`}
       ${pill('Kennst du das?')}
       <h1>Akkord, Druck und<br>freitags bis 16 Uhr?<br><em>Bei uns nicht.</em></h1>
       <div class="tab">
@@ -276,10 +293,13 @@ const QUER_CSS = pw => `
 .q .photo .img,.q .photo .img::after{border-radius:22px}
 .q .photo::before{transform:translate(10px,10px);border-radius:24px}
 .q .col{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:1 1 auto;min-width:0;justify-content:center;padding:4px 40px 4px 46px}
-.q .chip{gap:12px;padding:10px 16px 10px 14px;border-radius:13px}
-.q .chip i{width:11px;height:11px;box-shadow:0 0 0 5px rgba(91,214,154,.2)}
-.q .chip small{font-size:12px}
-.q .chip b{font-size:20px;margin-top:2px}
+.jobhead.jq{position:absolute;max-width:calc(100% - 36px);gap:3px;padding:12px 18px 13px 24px;border-radius:15px}
+.jobhead.jq::before{width:6px}
+.jobhead.jq small{font-size:11px;gap:9px}
+.jobhead.jq small i{width:8px;height:8px;box-shadow:0 0 0 4px rgba(91,214,154,.2)}
+.jobhead.jq b{font-size:36px}
+.jobhead.jq span{white-space:normal;line-height:1.3}
+.jobhead.jq span{font-size:15px}
 .q .card{border-radius:16px}
 .q .card::before{width:5px}
 .q .val small{font-weight:800;letter-spacing:-.01em;color:${K.akz}}
@@ -296,7 +316,7 @@ function quer(s, motiv){
       <div class="val fit">${val}${unit ? `<small>${unit}</small>` : ''}</div><div class="lab">${label}</div></div>`;
     return { W:QW, H:QH, scale:1.5, html:`<style>${BASE(QW, QH)}${QUER_CSS(470)}
       .photo .img{background-image:url('${s.paketFoto}');background-position:${s.paketPosQ}}
-      .photo .chip{${s.chipPosQ}}
+      .photo .jobhead{${s.headQ}}
       h1{font-size:48px}
       .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
       .card.big{padding:16px 14px 15px 24px}
@@ -310,7 +330,7 @@ function quer(s, motiv){
     </style>
     <div class="c">${rings(1120, 600, 150, 5, 110)}
       <div class="q">
-        <div class="photo"><div class="img"></div>${stelleChip(s)}</div>
+        <div class="photo"><div class="img"></div>${jobHead(s, 'jq')}</div>
         <div class="col">
           <h1>Was du bei uns<br><em>wirklich bekommst:</em></h1>
           <div class="grid">
@@ -329,6 +349,7 @@ function quer(s, motiv){
     const mini = (val, unit, lab) => `<div class="card mini"><div class="val fit">${val}${unit ? `<small>${unit}</small>` : ''}</div><div class="lab">${lab}</div></div>`;
     return { W:QW, H:QH, scale:1.5, html:`<style>${BASE(QW, QH)}${QUER_CSS(500)}
       .photo .img{background-image:url('${s.freitagFoto}');background-position:${s.freitagPosQ}}
+      .photo .jobhead{left:18px;top:18px}
       .notif{position:absolute;z-index:3;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 18px 14px 14px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
       .ico.n{width:52px;height:52px;border-radius:13px;background:${K.tief};color:#fff;flex:none}
       .nt{flex:1}
@@ -348,12 +369,13 @@ function quer(s, motiv){
     <div class="c">${rings(1120, 600, 150, 5, 110)}
       <div class="q">
         <div class="photo"><div class="img"></div>
+          ${jobHead(s, 'jq')}
           <div class="notif"><div class="ico n">${ICON.clock}</div>
             <div class="nt"><div class="nh"><b>Freitag · 12:50 Uhr</b><span>jetzt</span></div><p>Feierabend. Ab ins Wochenende!</p></div></div>
         </div>
         <div class="col">
           <h1><span class="fit">Freitag, 12:50 Uhr:</span><em class="fit">Wochenende.</em></h1>
-          <div class="sub">Als <b>${s.zeile}</b> im kleinen Team in Egelsbach. Und das ist noch nicht alles:</div>
+          <div class="sub">Jede Woche – im kleinen Team in Egelsbach. Und das ist noch nicht alles:</div>
           <div class="row">
             ${mini('30', 'Tage', 'Urlaub')}
             ${mini('+50', '%', 'Urlaubsgeld-<br>Zuschlag')}
@@ -373,6 +395,7 @@ function quer(s, motiv){
   ];
   return { W:QW, H:QH, scale:1.5, html:`<style>${BASE(QW, QH)}${QUER_CSS(400)}
     .photo .img{background-image:url('${s.vergleichFoto}');background-position:${s.vergleichPosQ}}
+    .photo .jobhead{left:18px;bottom:18px}
     .pill{font-size:14px;padding:7px 15px 7px 13px;gap:10px}
     .pill i{width:8px;height:8px}
     h1{font-size:42px;line-height:1.04;margin-top:14px}
@@ -391,7 +414,7 @@ function quer(s, motiv){
   </style>
   <div class="c">${rings(1120, 600, 150, 5, 110)}
     <div class="q">
-      <div class="photo"><div class="img"></div></div>
+      <div class="photo"><div class="img"></div>${jobHead(s, 'jq')}</div>
       <div class="col">
         ${pill('Kennst du das?')}
         <h1>Akkord, Druck und<br>freitags bis 16 Uhr?<br><em>Bei uns nicht.</em></h1>

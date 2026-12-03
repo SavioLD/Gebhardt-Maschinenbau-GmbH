@@ -122,7 +122,7 @@ function fbTitel(){
     <div class="safe">
       ${logoPlate()}
       <div class="eyebrow">Wir stellen ein · Egelsbach</div>
-      <h1>Dreher &amp; Rundschleifer <em>(m/w/d)</em> gesucht</h1>
+      <h1>Dreher, CNC-Dreher &amp; Rundschleifer <em>(m/w/d)</em> gesucht</h1>
       ${chips(['Kein Akkord','Freitags 12:50 Feierabend','30 Tage Urlaub'])}
     </div>
     <div class="bar"></div>
@@ -150,7 +150,7 @@ function ogImage(){
     <div class="inner">
       ${logoPlate()}
       <div class="eyebrow">Karriere · Egelsbach</div>
-      <h1>Dreher &amp; Rundschleifer <em>(m/w/d)</em> gesucht</h1>
+      <h1>Dreher, CNC-Dreher &amp; Rundschleifer <em>(m/w/d)</em> gesucht</h1>
       ${chips(['Kein Akkord','Freitags 12:50','30 Tage Urlaub'])}
     </div>
     <div class="bar"></div>
